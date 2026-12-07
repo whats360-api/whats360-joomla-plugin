@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with **Components**, **Notivane Order Alerts**, **Message log**. Every attempt is a row there, and a skipped row carries the reason.
+Start with **Components**, **Whats360 Order Alerts**, **Message log** (builds up to 1.2.7 show the entry as **Notivane Order Alerts**). Every attempt is a row there, and a skipped row carries the reason.
 
 ## No message arrived at all
 
