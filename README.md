@@ -1,42 +1,58 @@
 # Whats360 Order Alerts for Joomla
 
-Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when the store creates an order or changes its status. It listens to the store's documented order events and never changes an order, a price or a status.
+Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when the shop creates an order or changes its status. It listens to the store's order events and never changes an order, a price or a status.
 
-HikaShop is the store it was built and verified against. VirtueMart, J2Store, Phoca Cart and a generic event that any other extension can call are planned; see [COMPATIBILITY.md](COMPATIBILITY.md).
+Current version: **1.5.9**. Package element: `pkg_whats360_order_alerts`.
 
-The package installs two extensions:
+## Download
 
-- **plg_hikashop_notivane**: the plugin. Its settings screen is where the token, the device, the recipients, the events and the message live.
-- **com_notivane**: the component, which adds the **Message log** screen under Components.
+- Stable link, always the newest release: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.9/pkg_whats360_order_alerts-1.5.9.zip - 118,514 bytes, MD5 `892eecff293e9c6f3c582d72c453de68`, SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`
 
-The element names are the ones in the released package. Builds up to 1.2.7 list the plugin as **HikaShop - Notivane Order Alerts for HIKASHOP** and the component as **Notivane Order Alerts** under Components. The product is now Whats360 Order Alerts.
+Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml
 
-- Whats360: https://whats360.live
-- Licence: GPL-2.0-or-later (see [LICENSE](LICENSE))
+## What the package installs
+
+| Extension | Type | Version in 1.5.9 | What it is |
+|---|---|---|---|
+| `plg_system_whats360` | system plugin | 1.5.9 | The settings screen with its five tabs, the send path and the log table |
+| `plg_hikashop_whats360` | HikaShop bridge | 1.5.9 | Listens to HikaShop order events and hands them to the system plugin |
+| `com_notivane` | component | 1.1.2 | The **Message log** screen under Components |
+
+## Stores
+
+| Store | Status |
+|---|---|
+| HikaShop | **Built.** The bridge ships in this package |
+| VirtueMart, J2Store, Phoca Cart | **Planned.** No bridge in a released build, so nothing is tested |
+| Any other store or extension | **Planned.** The system plugin is the layer a bridge talks to; no other bridge ships yet |
+
+The plugin listens to the store's order events and never changes an order, a price or a status.
 
 ## What it does
 
 - Sends one chat message per order event you switch on: order created, confirmed, shipped, delivered, cancelled, refunded.
 - Two ways to send: the Direct API (token and device) and HookURL (an Incoming webhook created in the Whats360 dashboard).
-- One message per event, with one box per language on the Templates tab, and placeholders for the order number, total, currency, customer name and site name.
-- AI drafts: a **Write a draft** button under the message field, with the Gemini key, model, language, tone and length set on its own tab.
+- One message per event and per language on the **Templates** tab, with placeholders `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}` and `{site_name}`. An empty box falls back to the message on the Plugin tab.
+- AI drafts: a **Write a draft** button under the message field, with the Gemini key, model, language, tone and length on their own tab. It fills the field and never sends.
 - A read-only **Message log** of every attempt and every reason it did not attempt, with the HTTP code and the service's answer.
-- A **Guide** tab inside the plugin settings with the steps from a fresh install to a message arriving.
+- A **Terms** tab with the terms of use, and a **Guide** tab with the steps from a fresh install to a message arriving.
+- The plugin's admin screens are translated into en-GB, ar-EG and ar-AA, so they follow the site language. The component ships en-GB.
 
 ## Requirements
 
-- Joomla 5 or 6. The package's update manifest targets Joomla 5 and 6, and version 1.2.7 was installed on Joomla 6.2.2.
-- PHP 8.1 or later.
-- A supported store with orders to send. HikaShop is the verified one; VirtueMart, J2Store and Phoca Cart are planned.
+- Joomla 5 or 6. The package manifest targets Joomla 5 and 6.
+- PHP 8.1 or later, declared in the package manifest.
+- A store with orders to send. HikaShop is the bridge in this package.
 - A Whats360 account, a device on it, and either its API token or an Incoming webhook address.
 
 ## Install in short
 
-1. In Joomla open System, Install, Extensions, upload the package ZIP.
-2. Open System, Manage, Plugins, then **Whats360 Order Alerts** (builds up to 1.2.7 list it as **HikaShop - Notivane Order Alerts for HIKASHOP**). Set Status to Enabled and save.
+1. In Joomla open System, Install, Extensions, and upload the package ZIP.
+2. Open System, Manage, Plugins, find **Whats360 Order Alerts**, set Status to Enabled and save.
 3. On the **Plugin** tab paste the API token and the device id, add the recipient numbers, write the message, switch on the events you want.
-4. Press **Send a test and show the answer**.
-5. Place a real order and read **Components**, **Whats360 Order Alerts**, **Message log** (builds up to 1.2.7 show the entry as **Notivane Order Alerts**).
+4. Press **Test the connection**.
+5. Place a real order and read **Components**, **Whats360 Order Alerts**, **Message log**.
 
 Full steps: [INSTALLATION.md](INSTALLATION.md).
 
@@ -44,13 +60,14 @@ Full steps: [INSTALLATION.md](INSTALLATION.md).
 
 | Tab or screen | Where it is | What it holds |
 |---|---|---|
-| Plugin | Plugin settings | Token, device, recipients, how messages leave the site (Direct API or HookURL), HookURL and its optional secret, the six order event switches, the test button, the last attempt, the advanced service address |
-| Templates | Plugin settings | One message per event, with one box per language |
-| AI drafts | Plugin settings | AI drafts on/off, the Gemini API key, the model, the default language, the default tone, the longest message |
-| Guide | Plugin settings | The steps from a fresh install to a message arriving, the payment methods block and the support links |
+| Plugin | Plugin settings | Service address, how messages leave the site (Direct API or HookURL), HookURL and its optional secret, API token, device, test button, recipients, last attempt, the six event switches, the message |
+| Templates | Plugin settings | Languages, then one message per event and per language |
+| AI drafts | Plugin settings | AI drafts on/off, the Google Gemini API key, the model, the default language, the default tone, the longest message |
+| Terms | Plugin settings | The terms of use, read only |
+| Guide | Plugin settings | The steps for each tab, the payment methods block and the support links |
 | Message log | Components, Whats360 Order Alerts | Every attempt and every skipped event, read only |
 
-The settings screen has four tabs, in this order: Plugin, Templates, AI drafts, Guide, plus the Message log screen. The extra screens of the WordPress plugin (Connection, Devices, Send, Campaigns, Templates, Reports, Subscription, Terms of Use) are not part of it.
+The settings screen has five tabs, in this order: Plugin, Templates, AI drafts, Terms, Guide, plus the Message log screen.
 
 Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-reference.md). Settings alone: [SETTINGS.md](SETTINGS.md).
 
@@ -58,9 +75,10 @@ Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-refe
 
 | Version | Date | Status |
 |---|---|---|
-| 1.2.7 | December 7, 2026 | Aligned the guide with the WordPress guide and added the payment methods block. Built and installed on the Joomla 6.2.2 test site, not yet submitted |
-| 1.2.6 | In test, date not recorded | Added the Guide tab; superseded by 1.2.7 |
-| 1.2.4 | December 7, 2026 | Uploaded to the Joomla Extensions Directory, pending screening |
+| 1.5.9 | December 7, 2026 | Current. Published as GitHub Release v1.5.9 |
+| 1.2.7 | December 7, 2026 | Superseded. Built and installed on the Joomla 6.2.2 test site, not submitted |
+| 1.2.6 | In test, date not recorded | Superseded by 1.2.7 before submission |
+| 1.2.4 | December 7, 2026 | Superseded. Uploaded to the Joomla Extensions Directory, pending screening |
 | 1.2.3 | Date not recorded | Replaced by 1.2.4 |
 
 Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HISTORY.md). Release files are attached to GitHub Releases.
@@ -87,7 +105,6 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 
 - Whats360: https://whats360.live
 - Joomla Extensions Directory listing (not public yet, pending screening): https://extensions.joomla.org/extension/extension-specific/hikashop-extensions/notivane-order-alerts-for-hikashop/
-- Update file: https://whats360-api.github.io/notivane-order-alerts/pkg_notivane-1.2.4.zip
 - Whats360 terms: https://affiegy.com/whats360-terms/
 - Whats360 privacy policy: https://whats360.live/privacy
 
@@ -99,4 +116,4 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 - Open a ticket: https://whats360.live/user/tickets
 - WhatsApp support: 201030741766 ([chat on WhatsApp with a message pre-filled](https://wa.me/201030741766?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%A8%D9%84%D8%AC%D9%86%20Whats360%20Order%20Alerts%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%88%D9%85%D9%84%D8%A7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9))
 
-The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through. Earlier builds carry the previous name, Notivane Order Alerts for HIKASHOP, and the published package files still use it (`pkg_notivane-<version>.zip`). Those file names are the real names of the published packages and are kept as they are.
+The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through. Earlier builds carried the previous name, Notivane Order Alerts for HIKASHOP, and the published package files up to 1.2.7 still use it (`pkg_notivane-<version>.zip`). Those file names are the real names of those packages and are kept as they are.
