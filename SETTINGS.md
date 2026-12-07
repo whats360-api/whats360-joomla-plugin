@@ -15,7 +15,7 @@ Every setting in the package. The plugin settings live on four tabs of one scree
 | Test the connection | button | none | Sends one real message through whichever path is selected, using the values as they are on this screen, and shows exactly what came back. Nothing is saved by testing. |
 | Recipients | textarea | empty | The numbers that receive the message, with the country code. One per line, or separated by commas. |
 | Last attempt | read-only | none | The newest row in the plugin's own log table, exactly as it was written. |
-| Send when an order is created | on/off | on | Sends the message when HikaShop saves a new order. |
+| Send when an order is created | on/off | on | Sends the message when the store saves a new order. In 1.2.7 the store is HikaShop. |
 | Send when an order is confirmed | on/off | off | Sends the message when an order moves to the confirmed status, the step after the payment. |
 | Order shipped | on/off | off | Sends when the order status moves to shipped. |
 | Order delivered | on/off | off | Sends when the order status moves to delivered. |
@@ -61,7 +61,7 @@ Not a setting. It lists every attempt the plugin made, and every reason it did n
 | ID | The row's id |
 | When | When the attempt happened |
 | Event | The order event |
-| Order | The HikaShop order |
+| Order | The order in the store |
 | Recipient | The number the message went to, or would have gone to |
 | Status | Sent, Failed or Skipped |
 | HTTP | The code the service answered |
@@ -75,7 +75,7 @@ Filters: **All**, **Sent**, **Failed**, **Skipped**.
 
 | Placeholder | Replaced with |
 |---|---|
-| `{order_number}` | The HikaShop order number |
+| `{order_number}` | The order number in the store |
 | `{order_total}` | The order total |
 | `{order_currency}` | The order currency |
 | `{customer_name}` | The customer's name on the order |
