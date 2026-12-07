@@ -21,17 +21,26 @@ The plugin listens to the store's order events and never changes an order, a pri
 
 ## What was verified
 
-- **Package contents, version 1.5.9.** The ZIP holds `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2, and its manifest declares element `pkg_whats360_order_alerts`, version 1.5.9 and PHP 8.1.
-- **Update file.** The update server the package declares serves version 1.5.9 with element `pkg_whats360_order_alerts` and a download URL that resolves to the same bytes as the package.
-- **Earlier builds.** 1.2.4 was installed clean on Joomla 6.2.2 and sent a real HikaShop order event with the service answering HTTP 200; 1.2.7 was built and installed on the same site. Those results belong to those builds, not to 1.5.9.
+From the test matrix for 1.5.9 (SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`):
+
+- **Package contents, 1.5.9.** The ZIP holds `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2, and its manifest declares element `pkg_whats360_order_alerts`, version 1.5.9 and PHP 8.1.
+- **Update file, 1.5.9.** The update server the package declares serves 1.5.9 with element `pkg_whats360_order_alerts`, and the download URL resolves to the same bytes as the package.
+- **Clean install, 1.5.9, Joomla 5 test site.** The installer showed "Installation of the package was successful", and the installed plugin manifest reads back 1.5.9.
+- **Real send, 1.5.9.** HikaShop order 29, status change created to confirmed: log row 21, sent, HTTP 200, WhatsApp message id `3EB0E740D2E32A0B6B8EDF`.
+- **Duplicate lock, 1.5.9.** Two identical events fired in parallel on order 41: row 22 sent, row 23 skipped as a duplicate.
+- **Multi-language, 1.5.9.** Order 31 with an ar-AA template: row 25, template column `order_created/ar-AA`, message id `3EB003172935392F1BC139`.
+- **Unknown event, 1.5.9.** `my_store_order_paid` from an external caller with every switch off produced no row and no message.
+- **Open redirect, 1.5.9.** A HookURL that answers 301 is refused, not followed: "Whats360 refused the request (HTTP 301)".
+- **Settings test button, 1.5.9.** With the token box empty, one message went out, id `3EB07879EFFF1446199A99`.
+- **Lifecycle transitions, 1.5.7.** Confirmed, shipped, delivered, cancelled and refunded were each proven through a real HikaShop status change on 1.5.7. The matrix records no change to the code they cover between that build and 1.5.9.
+- **Earlier builds.** 1.2.4 was installed clean on Joomla 6.2.2 and sent a real HikaShop order event with the service answering HTTP 200; 1.2.7 was built and installed on the same site. Those results belong to those builds.
 
 ## What was not verified
 
-- A clean install of 1.5.9 on a Joomla site, and a real send from 1.5.9. **Needs Verification.**
-- Joomla 5. The manifest targets it; no test site result is recorded for it. **Needs Verification.**
-- HikaShop versions other than the one used in the earlier tests. **Needs Verification.**
+- Joomla 6 with 1.5.9. The 1.5.9 install and send results are from the Joomla 5 test site. **Needs Verification.**
+- HikaShop versions other than the one used in these tests. **Needs Verification.**
 - VirtueMart, J2Store and Phoca Cart. No bridge is built. **Needs Verification.**
-- Multilingual sites and sites with a non-default admin language. **Needs Verification.**
+- Multilingual admin screens and sites with a non-default admin language. **Needs Verification.**
 
 ## Server
 
