@@ -14,7 +14,7 @@ The package installs two extensions:
 
 - Sends one chat message per order event you switch on: order created, confirmed, shipped, delivered, cancelled, refunded.
 - Two ways to send: the Direct API (token and device) and HookURL (an Incoming webhook created in the Whats360 dashboard).
-- One message template with placeholders for the order number, total, currency, customer name and site name.
+- One message per event, with one box per language on the Templates tab, and placeholders for the order number, total, currency, customer name and site name.
 - AI drafts: a **Write a draft** button under the message field, with the Gemini key, model, language, tone and length set on its own tab.
 - A read-only **Message log** of every attempt and every reason it did not attempt, with the HTTP code and the service's answer.
 - A **Guide** tab inside the plugin settings with the steps from a fresh install to a message arriving.
@@ -40,12 +40,13 @@ Full steps: [INSTALLATION.md](INSTALLATION.md).
 
 | Tab or screen | Where it is | What it holds |
 |---|---|---|
-| Plugin | HikaShop plugin settings | Token, device, recipients, how messages leave the site (Direct API or HookURL), HookURL and its optional secret, the six order event switches, the message template, the test button, the last attempt, the advanced service address |
+| Plugin | HikaShop plugin settings | Token, device, recipients, how messages leave the site (Direct API or HookURL), HookURL and its optional secret, the six order event switches, the test button, the last attempt, the advanced service address |
+| Templates | HikaShop plugin settings | One message per event, with one box per language |
 | AI drafts | HikaShop plugin settings | AI drafts on/off, the Gemini API key, the model, the default language, the default tone, the longest message |
 | Guide | HikaShop plugin settings | The steps from a fresh install to a message arriving, the payment methods block and the support links |
 | Message log | Components, Notivane Order Alerts | Every attempt and every skipped event, read only |
 
-This build has these three tabs and one log screen. The extra screens of the WordPress plugin (Connection, Devices, Send, Campaigns, Templates, Reports, Subscription, Terms of Use) are not part of it.
+The settings screen has four tabs, in this order: Plugin, Templates, AI drafts, Guide, plus the Message log screen. The extra screens of the WordPress plugin (Connection, Devices, Send, Campaigns, Templates, Reports, Subscription, Terms of Use) are not part of it.
 
 Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-reference.md). Settings alone: [SETTINGS.md](SETTINGS.md).
 
