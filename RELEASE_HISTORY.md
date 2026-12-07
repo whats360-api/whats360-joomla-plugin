@@ -1,0 +1,61 @@
+# Release history
+
+The release record for the Whats360 plugin for Joomla (package: Notivane Order Alerts for HIKASHOP). Newest first. This record is never rewritten: a new version is added at the top, and an older entry is corrected only when a fact in it was wrong, with the correction stated.
+
+From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the GitHub Releases is the official release record for the package. The Joomla Extensions Directory listing and the publishing record are sources, not the record of last resort.
+
+| Version | Release date | Update type | Status | Release files |
+|---|---|---|---|---|
+| 1.2.7 | December 7, 2026 | Minor: AI drafts tab, Write a draft button, restructured guide | Built and installed on the test site, not submitted | GitHub Release v1.2.7 |
+| 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
+| 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
+| 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.2.7 - December 7, 2026
+
+- Version number: 1.2.7
+- Update type: minor. New AI drafts tab and the Write a draft button; new guide structure. No breaking change to settings or data.
+- Compatibility: Joomla 5 and 6, PHP 8.1 or later. Installed on Joomla 6.2.2.
+- Upgrade requirement: none beyond PHP 8.1.
+- Distribution: built and installed on the test site on December 7, 2026. Not submitted to the Joomla Extensions Directory.
+- Public release file: `pkg_notivane-1.2.7.zip`, 84,824 bytes, MD5 `429736a2b1da24defbc9637cea709c08`, attached to the GitHub Release v1.2.7.
+
+## 1.2.6 - in test
+
+- Version number: 1.2.6
+- Update type: minor. Added the Guide tab and the plugin changes that go with it.
+- Distribution: an in-test build, superseded by 1.2.7 before submission. No date recorded.
+
+## 1.2.4 - December 7, 2026
+
+- Version number: 1.2.4
+- Update type: patch. Fixes the component manifest so the component installs under the name the code boots, and raises the component to 1.0.3.
+- Compatibility: Joomla 5 and 6, PHP 8.1 or later. Installed on Joomla 6.2.2.
+- Upgrade requirement: none.
+- Distribution: uploaded to the Joomla Extensions Directory on December 7, 2026, pending screening.
+- Public release file: `pkg_notivane-1.2.4.zip`, 65,954 bytes, MD5 `aa9615f25585f912046a379bf5c0da8a`, attached to the GitHub Release v1.2.4.
+
+## 1.2.3 - date not recorded
+
+- Version number: 1.2.3
+- Update type: patch.
+- Distribution: replaced by 1.2.4. Its component manifest had no `<element>`, so the component installed under the wrong name and the log screen answered HTTP 500.
+
+## Public links
+
+- Joomla Extensions Directory listing (not public yet, pending screening): https://extensions.joomla.org/extension/extension-specific/hikashop-extensions/notivane-order-alerts-for-hikashop/
+- Update file published for 1.2.4: https://whats360-api.github.io/notivane-order-alerts/pkg_notivane-1.2.4.zip
+
+## Needs Verification
+
+These facts are not in any source available for this repository, so they are marked rather than guessed:
+
+- The first release date of the package, and the full changelog of the versions before 1.2.3.
+- The minimum and maximum Joomla version the package officially supports. The manifest targets Joomla 5 and 6; only 6.2.2 was tested.
+- The HikaShop versions the plugin was tested against.
+- Whether the package runs on Joomla 5 at all, and on sites with a non-default admin language.
+- UI screenshots, until they are captured from the test site.
+
+## How a new version is added
+
+The steps are written down in [docs/release-process.md](docs/release-process.md) and bind future work on this repository.
