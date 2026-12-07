@@ -1,6 +1,6 @@
 # UI reference
 
-The package adds one settings screen with four tabs and one log screen. Every tab, field and option is documented here with what it is for, what you have to fill in, what you should see, and an example.
+The package adds one settings screen with five tabs and one log screen. Every tab, field and option is documented here with what it is for, what you have to fill in, what you should see, and an example.
 
 Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTINGS.md).
 
@@ -8,9 +8,9 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 ## Tab 1: Plugin
 
-**Where it is.** System, Manage, Plugins, **Whats360 Order Alerts**. Builds up to 1.2.7 list it as **HikaShop - Notivane Order Alerts for HIKASHOP**. The tab is the plugin's settings screen.
+**Where it is.** System, Manage, Plugins, **Whats360 Order Alerts**. The tab is the plugin's settings screen.
 
-**Purpose.** Everything the plugin needs to send: the token or webhook, the device, the recipients, the message, and which order events send.
+**Purpose.** Everything the plugin needs to send: where it sends, who it sends as, who receives, and which order events count.
 
 **Fields.**
 
@@ -18,97 +18,84 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 |---|---|---|
 | Service address (advanced, leave as it is) | No | The address of the messaging service. A wrong value stops every message. |
 | How messages leave this site | Yes | Direct API (default) or HookURL (advanced). |
-| HookURL | Only in HookURL mode | The inbound URL created in the dashboard for one device. |
+| HookURL | In HookURL mode | The inbound URL created in the dashboard for one device. |
 | HookURL secret (optional) | No | Sent as the `X-Hook-Secret` header. |
-| API token | Only in Direct API mode | The token of your Whats360 account. |
-| Device | Only in Direct API mode | The device that sends. |
-| Test the connection | No | Sends one real message and shows the answer. |
+| API token | In Direct API mode | The token of your Whats360 account. |
+| Device | In Direct API mode | The device that sends the message. |
+| Test the connection | No | Sends one real message and shows exactly what came back. Nothing is saved. |
 | Recipients | Yes | The numbers that receive the message, with the country code. |
-| Last attempt | Read only | The newest row in the plugin's own log table. |
-| Send when an order is created | No | Order created event. |
-| Send when an order is confirmed | No | Order confirmed event. |
-| Order shipped | No | Order shipped event. |
-| Order delivered | No | Order delivered event. |
-| Order cancelled | No | Order cancelled event. |
-| Order refunded | No | Order refunded event. |
-| Message | Yes | The text, with placeholders. |
-| Write a draft | No | Opens the AI writer for the message. |
+| Last attempt | No | The newest row in the plugin's log table, read only. |
+| Send when an order is created | No | On by default. |
+| Send when an order is confirmed | No | Off by default. |
+| Order shipped, delivered, cancelled, refunded | No | Off by default. |
+| Message | Yes | The text that is sent, with the placeholders `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}`, `{site_name}`. |
+| Write a draft | No | Appears under the message field when AI drafts is on. Fills the field and never sends. |
 
-**How to use.** Fill the token or the HookURL, the device, the recipients and the message, switch on the events, save, then press Test the connection.
-
-**Expected result.** The plugin saves the settings and the test shows exactly what the service answered. In HookURL mode the steps for creating the Incoming webhook are shown under the mode list.
-
-**Example.** A shop switches on Order created and Order shipped only, writes `Hi {customer_name}, your order {order_number} is on its way.` in Message, adds two owner numbers in Recipients, and presses Send a test and show the answer.
-
-**Required inputs, summarised.** Direct API mode: API token, Device, Recipients, Message, at least one event. HookURL mode: HookURL with a live Incoming webhook behind it, Recipients, Message, at least one event.
+**Expected result.** After Save, the plugin is enabled and the settings are stored. Nothing is sent until an order event fires.
 
 ---
 
 ## Tab 2: Templates
 
-**Where it is.** The second tab of the plugin settings screen.
+**Where it is.** The second tab of the same settings screen.
 
-**Purpose.** One message per event, with one box per language.
+**Purpose.** One message per event, and one per language inside each event.
 
 **Fields.**
 
 | Field | Required | What it does |
 |---|---|---|
-| Message for each event | Yes, for the events you switch on | The text sent for Order created, Order confirmed, Order shipped, Order delivered, Order cancelled and Order refunded. |
-| One box per language | Yes, for the languages you use | The message in each language the site offers. |
+| Languages | No | Language codes separated by commas, for example `en-GB, ar-EG`. One set of boxes is drawn for each. Empty uses the site language. |
+| Messages | No | One box per event and per language. Empty falls back to the message on the Plugin tab. |
 
-**Placeholders.** `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}`, `{site_name}`. A placeholder the order does not provide is removed from the message instead of being printed as braces.
-
-**How to use.** Open the tab, write the message for each event you switched on, in each language you send in, and save.
-
-**Expected result.** The event sends the message written for it in the matching language.
-
-**Example.** Order shipped says `Hi {customer_name}, your order {order_number} is on its way.` while Order created keeps the default thank-you text.
+**Which message is used.** The one for the event that happened, in the language of the order. If that box is empty, the same language without its region (`ar` for `ar-EG`), then the first box that has text, then the Plugin tab message.
 
 ---
 
 ## Tab 3: AI drafts
 
-**Where it is.** The second tab of the same plugin settings screen.
+**Where it is.** The third tab of the same settings screen.
 
-**Purpose.** Settings for the AI writer behind the **Write a draft** button.
+**Purpose.** Settings for the **Write a draft** button.
 
 **Fields.**
 
 | Field | Required | What it does |
 |---|---|---|
-| AI drafts | No | Turns the button on. |
-| Gemini API key | Yes, for drafts | The Google Gemini key. |
-| Model | No | The model that writes the draft. |
-| Default language | No | The language a draft is written in. |
-| Default tone | No | friendly, formal, casual, apologetic or enthusiastic. |
-| Longest message | No | The longest draft the writer returns. |
+| AI drafts | No | Off by default. On shows the button under the message field. |
+| Google Gemini API key | To write a draft | Your own key from Google AI Studio. Never shown again after saving; empty keeps the saved key. |
+| Model | No | Which Gemini model writes the draft. Only chat models are listed. |
+| Default language | No | English by default. |
+| Default tone | No | Friendly by default; formal, casual, apologetic and enthusiastic are the others. |
+| Longest message | No | 320 characters by default, from 40 to 2000. A longer draft is cut at the last full word. |
 
-**How to use.** Turn AI drafts on, paste the key, choose the model, language, tone and length, save. Then press **Write a draft** under the Message field on the Plugin tab.
-
-**Expected result.** A draft appears in the Message field, ready to edit. Nothing is saved and nothing is sent by the button. When the writer cannot work, it says why: drafts are off, no key is saved, Google refused the request, the site could not reach Google, the request was blocked, or the answer was empty.
-
-**Example.** The shop turns drafts on with a friendly tone and a 300 character limit, presses Write a draft under Message, reads the Arabic draft, edits one line, and saves.
+**Expected result.** The button writes a draft into the message field. It never sends and never saves the form.
 
 ---
 
-## Tab 4: Guide
+## Tab 4: Terms
 
-**Where it is.** The third tab of the same plugin settings screen.
+**Where it is.** The fourth tab of the same settings screen.
 
-**Purpose.** The steps from a fresh install to a message arriving, plus the payment methods and the support links.
+**Purpose.** The terms that apply to the plugin, read only: licence, what the plugin does, your account and credentials, what leaves the site, who receives messages, no warranty, and how to reach support.
 
-**Fields.** None to fill. The tab is read only.
-
-**What it holds.** Installation, Connection, Recipients, Templates, AI, Events, Send and Log steps; the payment methods block (Visa, MasterCard, Vodafone Cash, InstaPay and e-wallets); the support link and the account link.
-
-**How to use.** Read it once, in order, when you set the plugin up. It is the same sequence as [../USER_GUIDE.md](../USER_GUIDE.md).
+**Fields.** None. The text is fixed.
 
 ---
 
-## Screen 5: Message log
+## Tab 5: Guide
 
-**Where it is.** Components, **Whats360 Order Alerts**. Builds up to 1.2.7 show the entry as **Notivane Order Alerts**. The default screen of the component.
+**Where it is.** The fifth tab of the same settings screen.
+
+**Purpose.** The steps for each tab, the payment methods block and the support links.
+
+**Fields.** None. The text is fixed.
+
+---
+
+## Screen 6: Message log
+
+**Where it is.** Components, **Whats360 Order Alerts**. The default screen of the component.
 
 **Purpose.** Every attempt the plugin made, and every reason it did not attempt, newest first. Read only.
 
@@ -116,16 +103,10 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 **Filters.** All, Sent, Failed, Skipped.
 
-**Required inputs.** None.
-
-**How to use.** Open it when a message did not arrive. Read the newest row's Status, then its Reason or Their answer.
-
-**Expected result.** Every attempt has a row, including the ones that were skipped, so nothing disappears silently. When nothing has happened yet, the screen says: "Nothing has been logged yet. No order has reached the plugin."
-
-**Example.** An order was created but no message arrived. The newest row shows Status Skipped and Reason "Not sent: no recipient number is set." The shop adds a number in Recipients and saves.
+**Empty state.** "Nothing has been logged yet. No order has reached the plugin."
 
 ---
 
 ## Screenshots
 
-Screenshots of each tab and of the log screen are kept in [../assets/screenshots/](../assets/screenshots/) and indexed in [../assets/README.md](../assets/README.md).
+Screenshots are not published yet. They are added when they are captured from the current build.
