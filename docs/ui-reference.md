@@ -1,6 +1,6 @@
 # UI reference
 
-The package adds one settings screen with three tabs and one log screen. Every tab, field and option is documented here with what it is for, what you have to fill in, what you should see, and an example.
+The package adds one settings screen with four tabs and one log screen. Every tab, field and option is documented here with what it is for, what you have to fill in, what you should see, and an example.
 
 Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTINGS.md).
 
@@ -44,7 +44,30 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 ---
 
-## Tab 2: AI drafts
+## Tab 2: Templates
+
+**Where it is.** The second tab of the plugin settings screen.
+
+**Purpose.** One message per event, with one box per language.
+
+**Fields.**
+
+| Field | Required | What it does |
+|---|---|---|
+| Message for each event | Yes, for the events you switch on | The text sent for Order created, Order confirmed, Order shipped, Order delivered, Order cancelled and Order refunded. |
+| One box per language | Yes, for the languages you use | The message in each language the site offers. |
+
+**Placeholders.** `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}`, `{site_name}`. A placeholder the order does not provide is removed from the message instead of being printed as braces.
+
+**How to use.** Open the tab, write the message for each event you switched on, in each language you send in, and save.
+
+**Expected result.** The event sends the message written for it in the matching language.
+
+**Example.** Order shipped says `Hi {customer_name}, your order {order_number} is on its way.` while Order created keeps the default thank-you text.
+
+---
+
+## Tab 3: AI drafts
 
 **Where it is.** The second tab of the same plugin settings screen.
 
@@ -69,7 +92,7 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 ---
 
-## Tab 3: Guide
+## Tab 4: Guide
 
 **Where it is.** The third tab of the same plugin settings screen.
 
@@ -83,7 +106,7 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 ---
 
-## Screen 4: Message log
+## Screen 5: Message log
 
 **Where it is.** Components, **Notivane Order Alerts**. The default screen of the component.
 
