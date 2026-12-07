@@ -2,39 +2,38 @@
 
 | Item | Requirement | Status |
 |---|---|---|
-| Joomla | 5 or 6 | The package's update manifest targets Joomla 5 and 6 (`[56]\.[0-9]+`) |
-| Joomla tested | 6.2.2 | Version 1.2.4 was installed clean on Joomla 6.2.2, and 1.2.7 was built and installed on the same site on December 7, 2026 |
+| Joomla | 5 or 6 | The package manifest targets Joomla 5 and 6 (`[56]\.[0-9]+`) |
 | PHP | 8.1 or later | Declared in the package manifest (`<php_minimum>8.1</php_minimum>`) |
-| Store | HikaShop, VirtueMart, J2Store, Phoca Cart, or any extension that calls the plugin's generic event | HikaShop is verified. The other three stores and the generic event are planned and are not in a released build |
+| Store | HikaShop, or another store once a bridge ships | Only the HikaShop bridge is in this package |
+| Admin languages | en-GB, ar-EG, ar-AA | The plugin's language files ship in all three; the component ships en-GB |
 
 ## Stores
 
 | Store | Status |
 |---|---|
-| HikaShop | **Verified.** Version 1.2.4 sent a real order event from HikaShop on the Joomla 6.2.2 test site and the service answered HTTP 200; 1.2.7 was built and installed on the same site |
-| VirtueMart | **Planned.** The adapter is not in a released build, so nothing is tested |
-| J2Store | **Planned.** The adapter is not in a released build, so nothing is tested |
-| Phoca Cart | **Planned.** The adapter is not in a released build, so nothing is tested |
-| Any other store or extension | **Planned.** A generic event is planned so another extension can call the plugin; it is not in a released build |
+| HikaShop | **Built.** The bridge `plg_hikashop_whats360` ships in version 1.5.9 |
+| VirtueMart | **Planned.** No bridge in a released build, so nothing is tested |
+| J2Store | **Planned.** No bridge in a released build, so nothing is tested |
+| Phoca Cart | **Planned.** No bridge in a released build, so nothing is tested |
+| Any other store or extension | **Planned.** A bridge talks to the system plugin; none ships yet beyond HikaShop |
 
 The plugin listens to the store's order events and never changes an order, a price or a status.
 
 ## What was verified
 
-- **1.2.4, clean install on Joomla 6.2.2.** The **Notivane Order Alerts** entry appears under Components (the label in that build; the entry is now named Whats360 Order Alerts) and opens `index.php?option=com_notivane`. The Manage screen shows plugin 1.2.4, component 1.0.3 and package 1.2.4. The settings screen and the log screen both open.
-- **1.2.4, real send.** A HikaShop order raised `order_created`; the log row shows sent, the service answered HTTP 200, and the message reached the business number only.
-- **1.2.4, package check.** JED Checker 3.3.0 ran on the uploaded package with 14 rules: zero errors and zero warnings. It raised three notes: the `en-GB` `sys.ini` file name derived from the package name, the `<php_minimum>` element it does not recognise, and three deprecation notices for `Factory::getConfig()` logged for a future release.
-- **1.2.7, built and installed** on the Joomla 6.2.2 test site on December 7, 2026.
+- **Package contents, version 1.5.9.** The ZIP holds `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2, and its manifest declares element `pkg_whats360_order_alerts`, version 1.5.9 and PHP 8.1.
+- **Update file.** The update server the package declares serves version 1.5.9 with element `pkg_whats360_order_alerts` and a download URL that resolves to the same bytes as the package.
+- **Earlier builds.** 1.2.4 was installed clean on Joomla 6.2.2 and sent a real HikaShop order event with the service answering HTTP 200; 1.2.7 was built and installed on the same site. Those results belong to those builds, not to 1.5.9.
 
 ## What was not verified
 
-- HikaShop versions other than the one on the test site. **Needs Verification.**
-- VirtueMart, J2Store and Phoca Cart. Their adapters are planned and are not in a released build, so nothing is tested. **Needs Verification.**
-- The generic event for other extensions. Planned and not in a released build. **Needs Verification.**
-- Joomla 5. The package targets it; the test site runs Joomla 6.2.2. **Needs Verification.**
+- A clean install of 1.5.9 on a Joomla site, and a real send from 1.5.9. **Needs Verification.**
+- Joomla 5. The manifest targets it; no test site result is recorded for it. **Needs Verification.**
+- HikaShop versions other than the one used in the earlier tests. **Needs Verification.**
+- VirtueMart, J2Store and Phoca Cart. No bridge is built. **Needs Verification.**
 - Multilingual sites and sites with a non-default admin language. **Needs Verification.**
 
 ## Server
 
 - The site must be able to make outgoing HTTPS requests to the service API in Direct API mode, or to the webhook address in HookURL mode.
-- The component and the plugin both use Joomla's own database layer; no extra PHP extension is required beyond what Joomla itself needs.
+- The plugin and the component both use Joomla's own database layer; no extra PHP extension is required beyond what Joomla itself needs.
