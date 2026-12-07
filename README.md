@@ -90,6 +90,13 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 - Update file: https://whats360-api.github.io/notivane-order-alerts/pkg_notivane-1.2.4.zip
 - Whats360 terms: https://affiegy.com/whats360-terms/
 - Whats360 privacy policy: https://whats360.live/privacy
-- Support: 201030741766
+
+## Support
+
+- Account and dashboard: https://whats360.live/user/
+- Walkthrough video: https://youtu.be/-T4ANjGTJ34
+- Video playlist: https://www.youtube.com/playlist?list=PLYCgFoF0S_CxXOUIHBJqlv88rwu_PrhuC
+- Open a ticket: https://whats360.live/user/tickets
+- WhatsApp support: 201030741766
 
 The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through. Earlier builds carry the previous name, Notivane Order Alerts for HIKASHOP, and the published package files still use it (`pkg_notivane-<version>.zip`). Those file names are the real names of the published packages and are kept as they are.
