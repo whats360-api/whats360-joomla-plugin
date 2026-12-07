@@ -45,15 +45,19 @@ The webhook form asks for a URL and will not save without one, even though an In
 
 In **Recipients**, put the numbers that receive the message, with the country code, one per line or separated by commas. A number that is not usable, even after its digits are cleaned, is skipped and the log row says so.
 
-## 6. Write the message
+## 6. Write the message for each event
 
-In **Message**, write the text. The placeholders `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}` and `{site_name}` are replaced with the order's values when the message is sent.
+Open the **Templates** tab. It holds one message per event, with one box per language, so each event can say something different: Order created, Order confirmed, Order shipped, Order delivered, Order cancelled, Order refunded.
+
+The placeholders `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}` and `{site_name}` are replaced with the order's values when the message is sent. A placeholder the order does not provide is removed from the message instead of being printed as braces.
 
 The default text is:
 
 ```
 Hi {customer_name}, thank you for your order {order_number} at {site_name}. Total: {order_total} {order_currency}.
 ```
+
+Save the tab when the messages read the way you want.
 
 ## 7. Switch on the events
 
