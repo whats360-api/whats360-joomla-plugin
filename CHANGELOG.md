@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Whats360 plugin for Joomla (package name: Notivane Order Alerts for HIKASHOP).
+All notable changes to Whats360 Order Alerts for Joomla. The published package files carry the earlier name: `pkg_notivane-<version>.zip`.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows [Semantic Versioning](https://semver.org/).
 
