@@ -1,6 +1,6 @@
 # Release history
 
-The release record for the Whats360 plugin for Joomla (package: Notivane Order Alerts for HIKASHOP). Newest first. This record is never rewritten: a new version is added at the top, and an older entry is corrected only when a fact in it was wrong, with the correction stated.
+The release record for Whats360 Order Alerts for Joomla. The published package files carry the earlier name: `pkg_notivane-<version>.zip`. Newest first. This record is never rewritten: a new version is added at the top, and an older entry is corrected only when a fact in it was wrong, with the correction stated.
 
 From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the GitHub Releases is the official release record for the package. The Joomla Extensions Directory listing and the publishing record are sources, not the record of last resort.
 
