@@ -5,7 +5,7 @@
 - Every action goes through Joomla's own form token and ACL checks; only an administrator can change the settings.
 - The API token and the HookURL secret are stored in the plugin's parameters and are shown as password fields, not as plain text.
 - The plugin keeps its own log table. A row records the event, the order, the recipient, the status, the HTTP code, the message and the service's answer, so you can see what was sent and what was not.
-- The plugin listens to HikaShop's documented order events and never changes an order, a price or a status.
+- The plugin listens to the store's documented order events and never changes an order, a price or a status.
 - Uninstalling the package runs the plugin's uninstall SQL, which drops its log table.
 
 ## What leaves the site
