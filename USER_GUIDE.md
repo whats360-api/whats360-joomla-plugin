@@ -6,7 +6,7 @@ How to do the things the plugin is for, in the order you do them. Every screen n
 
 You need:
 
-- A Joomla 5 or 6 site with HikaShop and orders flowing through it.
+- A Joomla 5 or 6 site with a supported store and orders flowing through it. HikaShop is the verified store; VirtueMart, J2Store and Phoca Cart are planned.
 - PHP 8.1 or later.
 - A Whats360 account, and either its API token or an Incoming webhook address.
 - A device on that account, if you use Direct API mode.
@@ -14,7 +14,7 @@ You need:
 ## 2. Install and enable
 
 1. Open **System**, **Install**, **Extensions** and upload the package ZIP.
-2. Open **System**, **Manage**, **Plugins**, find **HikaShop - Notivane Order Alerts for HIKASHOP**, set Status to Enabled and save.
+2. Open **System**, **Manage**, **Plugins**, find **Whats360 Order Alerts** (builds up to 1.2.7 list it as **HikaShop - Notivane Order Alerts for HIKASHOP**), set Status to Enabled and save.
 
 ## 3. Connect
 
@@ -69,7 +69,7 @@ Press **Send a test and show the answer**. It sends one real message through whi
 
 ## 9. Read the log
 
-Open **Components**, **Notivane Order Alerts**, **Message log**. Every attempt is there with its status, the HTTP code and the service's answer, and every skipped event says why. Filter by **All**, **Sent**, **Failed** or **Skipped**.
+Open **Components**, **Whats360 Order Alerts**, **Message log** (builds up to 1.2.7 show the entry as **Notivane Order Alerts**). Every attempt is there with its status, the HTTP code and the service's answer, and every skipped event says why. Filter by **All**, **Sent**, **Failed** or **Skipped**.
 
 The reasons a row can carry: the HookURL is empty, the API token is empty, the device is empty, the token and the device are both empty, no recipient number is set, the message text is empty, the number is not usable, or this order, this event and this number already received a message.
 
@@ -87,4 +87,4 @@ The **Guide** tab holds the steps from a fresh install to a message arriving, th
 
 ## 12. Prove it works
 
-A saved screen is not proof. Place a real HikaShop order with the event switched on, then read the newest row in **Message log**. If nothing arrived, read the row's status and reason before changing anything.
+A saved screen is not proof. Place a real order in the store with the event switched on, then read the newest row in **Message log**. If nothing arrived, read the row's status and reason before changing anything.
