@@ -6,25 +6,34 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
-| 1.5.10 | December 7, 2026 | Patch: package installer script class name now matches the package element, so the postflight runs on install | Published as GitHub Release v1.5.10 | GitHub Release v1.5.10 |
-| 1.5.9 | December 7, 2026 | Package renamed Whats360 Order Alerts; system plugin plus HikaShop bridge; Terms tab; three admin languages | Superseded by 1.5.10 | GitHub Release v1.5.9 |
+| 1.5.11 | December 7, 2026 | Patch: installer script class names for the package and the system plugin, manifest first in the archive, the reports file and two empty folders removed again | Published as GitHub Release v1.5.11 | GitHub Release v1.5.11 |
+| 1.5.10 | December 7, 2026 | Patch: package installer script class name | Withdrawn, does not install: the archive began with a directory entry, so Joomla could not detect the manifest | GitHub Release v1.5.10 |
+| 1.5.9 | December 7, 2026 | Package renamed Whats360 Order Alerts; system plugin plus HikaShop bridge; Terms tab; three admin languages | Superseded by 1.5.10, then 1.5.11 | GitHub Release v1.5.9 |
 | 1.2.7 | December 7, 2026 | Minor: AI drafts tab, Write a draft button, restructured guide | Built and installed on the test site, not submitted | GitHub Release v1.2.7 |
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
 
-## 1.5.10 - December 7, 2026
+## 1.5.11 - December 7, 2026
 
-- Version number: 1.5.10.
+- Version number: 1.5.11.
 - Update type: patch. No change to settings, templates, data or the screens.
 - Package element: `pkg_whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.11.zip`, 116,888 bytes, MD5 `eb6e5a55fca4f2dbcc9f9e39b574be1c`, SHA-256 `59f503f0355e54c7d0ead61f7f2fccc2849697e13fecaec1144e6cb37dfcf139`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.11
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Contents: `plg_system_whats360` 1.5.11, `plg_hikashop_whats360` 1.5.11, `com_notivane` 1.1.2.
+- Changes: the package installer script class is `Pkg_Whats360_order_alertsInstallerScript` and the system plugin's is `PlgSystemWhats360InstallerScript`, each matching its element, so both scripts run and the log table is created on a fresh install; the package manifest is the first entry in the archive, so Joomla detects it; `admin/src/Model/ReportsModel.php` and the empty folders `admin/src/View/Reports` and `admin/tmpl/reports` are out of the component bundle again.
+- Against 1.5.9 the only differences are the two class names, the version strings and those two empty folders.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml serves 1.5.11.
+
+## 1.5.10 - December 7, 2026
+
+- Version number: 1.5.10. Withdrawn: it does not install.
 - Package file: `pkg_whats360_order_alerts-1.5.10.zip`, 121,398 bytes, MD5 `c3d9f642ee8be41609de24d2b68d201f`, SHA-256 `c1ebfa5f5d5d53cf4cd0b0520f5f6bf377c198d2245df67da7c5e4084d4537cd`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.10
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
-- Contents: `plg_system_whats360` 1.5.10, `plg_hikashop_whats360` 1.5.10, `com_notivane` 1.1.2.
-- Change: the package installer script class name now matches the package element (`Pkg_Whats360_order_alertsInstallerScript`), so the postflight runs and both plugins are enabled on install. In 1.5.9 the class was still named `Pkg_NotivaneInstallerScript`, which no longer matches the renamed element.
-- Also in the file: the `com_notivane` bundle now carries a read-only `ReportsModel.php` (counts over the log table). No screen, controller or menu in this build calls it.
-- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml serves 1.5.10.
+- Why withdrawn: the archive began with a `packages/` directory entry instead of the package manifest, and Joomla answered "Unable to detect manifest file" on install. It also restored `admin/src/Model/ReportsModel.php`, which 1.5.9 did not carry and which no screen calls. 1.5.11 replaces it.
+- Kept from this build: the package installer script class name now matches the package element.
 
 ## 1.5.9 - December 7, 2026
 
@@ -34,7 +43,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.9
 - Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
 - Contents: `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9, `com_notivane` 1.1.2.
-- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml served 1.5.9 until 1.5.10 replaced it; it now serves 1.5.10.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml served 1.5.9 until 1.5.10 replaced it; it now serves 1.5.11.
 
 ## 1.2.7 - December 7, 2026
 
