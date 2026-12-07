@@ -1,10 +1,10 @@
 # FAQ
 
 **Is this the same plugin as the WordPress one?**
-No. This package is the Joomla build for HikaShop. It has three tabs (Plugin, AI drafts, Guide) and one log screen. The WordPress plugin has twenty tabs and a different feature set.
+No. This package is the Joomla build. It has four tabs (Plugin, Templates, AI drafts, Guide) and one Message log screen. The WordPress plugin has twenty tabs and a different feature set.
 
-**Does it work without HikaShop?**
-No. The plugin listens to HikaShop's order events; without HikaShop there is nothing to listen to.
+**Which stores does it work with?**
+HikaShop is the store it was built and verified against. VirtueMart, J2Store, Phoca Cart and a generic event that any other extension can call are planned and are not in a released build. The plugin listens to the store's order events; without a supported store there is nothing to listen to.
 
 **Do I need an API token?**
 In Direct API mode, yes: the token and the device. In HookURL mode you need an Incoming webhook instead, and no token.
