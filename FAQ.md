@@ -34,4 +34,4 @@ The order message goes to the Whats360 service API, or to your HookURL, with the
 It is free software under the GNU General Public License version 2 or later, with no warranty, as that licence says. Using it means using the Whats360 service, which has its own plan, terms and refund policy.
 
 **Where do I get support?**
-Write to support or message the support number on WhatsApp: 201030741766.
+Start with the account area at https://whats360.live/user/ . There is a walkthrough video at https://youtu.be/-T4ANjGTJ34 and a playlist at https://www.youtube.com/playlist?list=PLYCgFoF0S_CxXOUIHBJqlv88rwu_PrhuC . To reach a person, open a ticket at https://whats360.live/user/tickets or message the support number on WhatsApp: 201030741766.
