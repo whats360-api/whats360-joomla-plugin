@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.9] - December 7, 2026
+
+### Changed
+- The product and the package are renamed Whats360 Order Alerts. The package element is `pkg_whats360_order_alerts` and the package file is `pkg_whats360_order_alerts-1.5.9.zip`.
+- The settings screen is now a system plugin, `plg_system_whats360`. The HikaShop listener is a separate bridge, `plg_hikashop_whats360`, which hands order events to the system plugin.
+
+### What this build contains
+- A settings screen with five tabs: Plugin, Templates, AI drafts, Terms, Guide.
+- Templates: one message per event and per language, falling back to the Plugin tab message.
+- AI drafts with the Google Gemini key, model, language, tone and longest message.
+- A Terms tab with the terms of use.
+- Admin language files in en-GB, ar-EG and ar-AA.
+- The Message log screen, from `com_notivane` 1.1.2.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.9.zip`, 118,514 bytes, MD5 `892eecff293e9c6f3c582d72c453de68`, SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`.
+- Installs `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2.
+
+### Not verified
+- A clean install of 1.5.9 and a real send from 1.5.9 are not recorded. **Needs Verification.**
+
 ## [1.2.7] - December 7, 2026
 
 ### Added
