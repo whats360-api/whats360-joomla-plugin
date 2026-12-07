@@ -1,0 +1,37 @@
+# FAQ
+
+**Is this the same plugin as the WordPress one?**
+No. This package is the Joomla build for HikaShop. It has three tabs (Plugin, AI drafts, Guide) and one log screen. The WordPress plugin has twenty tabs and a different feature set.
+
+**Does it work without HikaShop?**
+No. The plugin listens to HikaShop's order events; without HikaShop there is nothing to listen to.
+
+**Do I need an API token?**
+In Direct API mode, yes: the token and the device. In HookURL mode you need an Incoming webhook instead, and no token.
+
+**What is the difference between Direct API and HookURL?**
+Direct API sends straight to the Whats360 service API with your token and device. HookURL posts to an Incoming webhook you created in the dashboard; it needs no token but needs the webhook, its field mapping and its auto reply set correctly.
+
+**Which events can send a message?**
+Order created, confirmed, shipped, delivered, cancelled and refunded, each with its own switch.
+
+**Can the same order send twice?**
+No. The same order, event and number that already received a message is skipped, and the log row says so.
+
+**Can I send to more than one number?**
+Yes. Put every number in Recipients, one per line or separated by commas. Every message goes to all of them, and the test goes to the first.
+
+**Why did nothing arrive when the test said it worked?**
+A link with no Incoming webhook behind it answers 200 and produces no message. Check the webhook exists, its field mapping is `phone`, `message` and `name`, and its auto reply box contains `{{message_field}}`.
+
+**Does the AI writer send anything?**
+No. It writes a draft into the Message field and stops there.
+
+**What leaves my site?**
+The order message goes to the Whats360 service API, or to your HookURL, with the recipient number and the message text. When you press Write a draft, the brief goes from the site's server to Google Gemini with your own key. The plugin keeps its own log table so you can see every attempt.
+
+**Is the plugin free?**
+It is free software under the GNU General Public License version 2 or later, with no warranty, as that licence says. Using it means using the Whats360 service, which has its own plan, terms and refund policy.
+
+**Where do I get support?**
+Write to support or message the support number on WhatsApp: 201030741766.
