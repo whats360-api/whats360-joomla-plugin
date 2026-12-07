@@ -20,10 +20,11 @@ The plugin listens to the documented HikaShop order events and never changes an 
 - **Direct API** (default): the message goes to the Whats360 service API with the account token and the device id. Nothing else is needed.
 - **HookURL** (advanced): the message is posted to an Incoming webhook created in the Whats360 dashboard. No token is needed, but nothing is sent until that webhook exists and its field mapping is set to `phone`, `message` and `name`. An optional secret is sent as an `X-Hook-Secret` header.
 
-## Message template
+## Message templates
 
-- One message, with the placeholders `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}` and `{site_name}`, replaced with the order's values when the message is sent.
-- The default text ships with the plugin and is edited on the Plugin tab.
+- The **Templates** tab holds one message per event, with one box per language, so each of the six events can say something different.
+- The placeholders `{order_number}`, `{order_total}`, `{order_currency}`, `{customer_name}` and `{site_name}` are replaced with the order's values when the message is sent.
+- The default text ships with the plugin and is edited on the Templates tab.
 
 ## AI drafts
 
