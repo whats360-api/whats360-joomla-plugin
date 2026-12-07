@@ -6,7 +6,7 @@
 |---|---|
 | Joomla | 5 or 6. The update manifest targets Joomla 5 and 6; version 1.2.7 was installed on Joomla 6.2.2 |
 | PHP | 8.1 or later |
-| HikaShop | Required: the plugin listens to HikaShop's order events |
+| Store | HikaShop is verified: the plugin listens to its order events. VirtueMart, J2Store, Phoca Cart and a generic event are planned and are not in a released build |
 | Whats360 account | Required: its API token, or an Incoming webhook address in HookURL mode |
 | Access | A Joomla administrator who can install extensions and enable plugins |
 
@@ -14,12 +14,12 @@
 
 1. In Joomla open **System**, **Install**, **Extensions**.
 2. Upload the package ZIP (`pkg_notivane-<version>.zip`) and install it.
-3. The package installs the HikaShop plugin and the component in one step.
+3. The package installs the store plugin and the component in one step.
 
 ## Enable the plugin
 
 1. Open **System**, **Manage**, **Plugins**.
-2. Find **HikaShop - Notivane Order Alerts for HIKASHOP**.
+2. Find **Whats360 Order Alerts** (builds up to 1.2.7 list it as **HikaShop - Notivane Order Alerts for HIKASHOP**).
 3. Set **Status** to Enabled and press **Save**.
 
 ## First-run setup
@@ -60,6 +60,6 @@ Uninstalling the package removes the plugin and the component, and runs the plug
 A saved screen is not proof. Proof is a message that arrived and a log row that saw it.
 
 1. Press **Send a test and show the answer** and read the answer.
-2. Place a real HikaShop order with the matching event switched on.
-3. Open **Components**, **Notivane Order Alerts**, **Message log** and read the newest row.
+2. Place a real order in the store with the matching event switched on.
+3. Open **Components**, **Whats360 Order Alerts**, **Message log** (builds up to 1.2.7 show the entry as **Notivane Order Alerts**) and read the newest row.
 4. If nothing arrived, read the row's status and reason before changing any setting.
