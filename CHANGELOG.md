@@ -24,8 +24,19 @@ Dates are the dates recorded for the build or the upload. Where no date is recor
 - File `pkg_whats360_order_alerts-1.5.9.zip`, 118,514 bytes, MD5 `892eecff293e9c6f3c582d72c453de68`, SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`.
 - Installs `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2.
 
-### Not verified
-- A clean install of 1.5.9 and a real send from 1.5.9 are not recorded. **Needs Verification.**
+### Tested on this build
+
+From the test matrix for 1.5.9 (SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`):
+
+- Clean install of the 1.5.9 package on the Joomla 5 test site: the installer showed "Installation of the package was successful", and the installed plugin manifest reads back 1.5.9.
+- Real send on 1.5.9: HikaShop order 29, status change created to confirmed, log row 21, sent, HTTP 200, WhatsApp message id `3EB0E740D2E32A0B6B8EDF`.
+- Duplicate lock on 1.5.9: two identical events fired in parallel on order 41, row 22 sent and row 23 skipped as a duplicate.
+- Multi-language on 1.5.9: order 31 with an ar-AA template, row 25, template column `order_created/ar-AA`, message id `3EB003172935392F1BC139`.
+- Unknown event with every switch off on 1.5.9: `my_store_order_paid` from an external caller produced no row and no message.
+- Open redirect on 1.5.9: a HookURL that answers 301 is refused rather than followed, answered as "Whats360 refused the request (HTTP 301)".
+- Settings test button on 1.5.9 with the token box empty: one message, message id `3EB07879EFFF1446199A99`.
+
+The five lifecycle transitions (confirmed, shipped, delivered, cancelled, refunded) were proven on 1.5.7, not on 1.5.9; the matrix records no change to the code they cover between that build and 1.5.9.
 
 ## [1.2.7] - December 7, 2026
 
