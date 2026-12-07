@@ -8,7 +8,7 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 ## Tab 1: Plugin
 
-**Where it is.** System, Manage, Plugins, **HikaShop - Notivane Order Alerts for HIKASHOP**. The tab is the plugin's settings screen.
+**Where it is.** System, Manage, Plugins, **Whats360 Order Alerts**. Builds up to 1.2.7 list it as **HikaShop - Notivane Order Alerts for HIKASHOP**. The tab is the plugin's settings screen.
 
 **Purpose.** Everything the plugin needs to send: the token or webhook, the device, the recipients, the message, and which order events send.
 
@@ -108,7 +108,7 @@ Defaults and full descriptions of every setting are in [../SETTINGS.md](../SETTI
 
 ## Screen 5: Message log
 
-**Where it is.** Components, **Notivane Order Alerts**. The default screen of the component.
+**Where it is.** Components, **Whats360 Order Alerts**. Builds up to 1.2.7 show the entry as **Notivane Order Alerts**. The default screen of the component.
 
 **Purpose.** Every attempt the plugin made, and every reason it did not attempt, newest first. Read only.
 
