@@ -2,21 +2,21 @@
 
 Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when the shop creates an order or changes its status. It listens to the store's order events and never changes an order, a price or a status.
 
-Current version: **1.5.10**. Package element: `pkg_whats360_order_alerts`.
+Current version: **1.5.11**. Package element: `pkg_whats360_order_alerts`.
 
 ## Download
 
 - Stable link, always the newest release: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
-- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.10/pkg_whats360_order_alerts-1.5.10.zip - 121,398 bytes, MD5 `c3d9f642ee8be41609de24d2b68d201f`, SHA-256 `c1ebfa5f5d5d53cf4cd0b0520f5f6bf377c198d2245df67da7c5e4084d4537cd`
+- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.11/pkg_whats360_order_alerts-1.5.11.zip - 116,888 bytes, MD5 `eb6e5a55fca4f2dbcc9f9e39b574be1c`, SHA-256 `59f503f0355e54c7d0ead61f7f2fccc2849697e13fecaec1144e6cb37dfcf139`
 
 Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml
 
 ## What the package installs
 
-| Extension | Type | Version in 1.5.10 | What it is |
+| Extension | Type | Version in 1.5.11 | What it is |
 |---|---|---|---|
-| `plg_system_whats360` | system plugin | 1.5.10 | The settings screen with its five tabs, the send path and the log table |
-| `plg_hikashop_whats360` | HikaShop bridge | 1.5.10 | Listens to HikaShop order events and hands them to the system plugin |
+| `plg_system_whats360` | system plugin | 1.5.11 | The settings screen with its five tabs, the send path and the log table |
+| `plg_hikashop_whats360` | HikaShop bridge | 1.5.11 | Listens to HikaShop order events and hands them to the system plugin |
 | `com_notivane` | component | 1.1.2 | The **Message log** screen under Components |
 
 ## Stores
@@ -75,8 +75,9 @@ Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-refe
 
 | Version | Date | Status |
 |---|---|---|
-| 1.5.10 | December 7, 2026 | Current. Published as GitHub Release v1.5.10 |
-| 1.5.9 | December 7, 2026 | Superseded by 1.5.10. Published as GitHub Release v1.5.9 |
+| 1.5.11 | December 7, 2026 | Current. Published as GitHub Release v1.5.11 |
+| 1.5.10 | December 7, 2026 | Withdrawn. Its archive order stopped Joomla detecting the manifest, so it does not install |
+| 1.5.9 | December 7, 2026 | Superseded. Published as GitHub Release v1.5.9 |
 | 1.2.7 | December 7, 2026 | Superseded. Built and installed on the Joomla 6.2.2 test site, not submitted |
 | 1.2.6 | In test, date not recorded | Superseded by 1.2.7 before submission |
 | 1.2.4 | December 7, 2026 | Superseded. Uploaded to the Joomla Extensions Directory, pending screening |
