@@ -1,19 +1,21 @@
 # Features
 
-Everything here exists in version 1.2.7 of the Whats360 plugin for Joomla. Nothing is described that the build does not do.
+Everything here exists in version 1.2.7 of Whats360 Order Alerts for Joomla. Nothing is described that the build does not do.
 
 ## Order events
 
 Six events, each with its own switch on the Plugin tab:
 
-- Order created: when HikaShop saves a new order.
+- Order created: when the store saves a new order.
 - Order confirmed: when an order moves to the confirmed status, the step after payment.
 - Order shipped: when the order status moves to shipped.
 - Order delivered: when the order status moves to delivered.
 - Order cancelled: when the order status moves to cancelled.
 - Order refunded: when the order status moves to refunded.
 
-The plugin listens to the documented HikaShop order events and never changes an order, a price or a status.
+The plugin listens to the store's documented order events and never changes an order, a price or a status.
+
+In 1.2.7 the store is HikaShop, which is what was built and verified. VirtueMart, J2Store, Phoca Cart and a generic event that any other extension can call are planned and are not in this build.
 
 ## Two ways to send
 
@@ -41,7 +43,7 @@ The plugin listens to the documented HikaShop order events and never changes an 
 
 ## Log
 
-- The **Message log** screen under Components, Notivane Order Alerts: read only, newest first.
+- The **Message log** screen under Components, Whats360 Order Alerts: read only, newest first. Builds up to 1.2.7 show the entry as Notivane Order Alerts.
 - Every attempt is a row, with the event, the order, the recipient, the status, the HTTP code, the message and the service's answer.
 - Every skipped event is a row too, with the reason in place of the answer: the HookURL is empty, the API token is empty, the device is empty, there is no recipient, the message is empty, the number is not usable, or the order already received that message.
 - Filters: All, Sent, Failed, Skipped.
@@ -57,5 +59,5 @@ The plugin listens to the documented HikaShop order events and never changes an 
 
 ## Package
 
-- One package, `pkg_notivane`, installing the HikaShop plugin `plg_hikashop_notivane` and the component `com_notivane`.
+- One package, `pkg_notivane`, installing the store plugin `plg_hikashop_notivane` and the component `com_notivane`.
 - An update server entry in the package manifest, so Joomla can find later versions from the plugin's own update manifest.
