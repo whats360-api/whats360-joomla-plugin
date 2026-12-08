@@ -2,21 +2,21 @@
 
 Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when the shop creates an order or changes its status. It listens to the store's order events and never changes an order, a price or a status.
 
-Current version: **1.5.14**. Package element: `pkg_whats360_order_alerts`.
+Current version: **1.5.15**. Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
 
 ## Download
 
 - Stable link, always the newest release: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
-- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.14/pkg_whats360_order_alerts-1.5.14.zip - 129,344 bytes, MD5 `11004317fab78de00119c86739a4151d`, SHA-256 `9301d91584c6f9fd8c2f14d697c1e0b3f730e538e7a5c1fc44a87585b884b6ac`
+- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.15/pkg_whats360_order_alerts-1.5.15.zip - 129,350 bytes, MD5 `1bd9f016e08aed7bbe3823d1ff875ba7`, SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d`
 
 Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml
 
 ## What the package installs
 
-| Extension | Type | Version in 1.5.14 | What it is |
+| Extension | Type | Version in 1.5.15 | What it is |
 |---|---|---|---|
-| `plg_system_whats360` | system plugin | 1.5.14 | The settings screen with its five tabs, the send path and the log table |
-| `plg_hikashop_whats360` | HikaShop bridge | 1.5.14 | Listens to HikaShop order events and hands them to the system plugin |
+| `plg_system_whats360` | system plugin | 1.5.15 | The settings screen with its five tabs, the send path and the log table |
+| `plg_hikashop_whats360` | HikaShop bridge | 1.5.15 | Listens to HikaShop order events and hands them to the system plugin |
 | `com_notivane` | component | 1.1.2 | The **Message log** screen under Components |
 
 ## Stores
@@ -75,7 +75,8 @@ Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-refe
 
 | Version | Date | Status |
 |---|---|---|
-| 1.5.14 | December 8, 2026 | Current. Published as GitHub Release v1.5.14 |
+| 1.5.15 | December 8, 2026 | Current. Published as GitHub Release v1.5.15 |
+| 1.5.14 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.14 |
 | 1.5.13 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.13 |
 | 1.5.12 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.12 |
 | 1.5.11 | December 7, 2026 | Superseded. Published as GitHub Release v1.5.11 |
