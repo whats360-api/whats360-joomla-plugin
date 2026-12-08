@@ -6,6 +6,35 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.14] - December 8, 2026
+
+### Fixed
+- The customer name reaches the message on HikaShop. The bridge takes it from the order's billing address - `$order->cart->billing_address` on a fresh order, the address row the order points at when a status change carries little more than the order id - in HikaShop's own first, middle, last order. The four earlier candidates stay as fallbacks, and an order with no address at all still sends a message that reads correctly, without a name.
+- The stray `updates.xml` inside the system plugin is gone. The package manifest never declared it, so it never installed; it only sat in the zip announcing a 1.2.6 update address under whats360.live that nothing pointed at. A file the manifest does not declare is one of the things the Joomla Extensions Directory checker flags.
+
+### Security
+- Every secret the plugin holds is removed from the answer a send writes to the log: the API token, the HookURL secret and the Gemini key, each as it was sent and URL-encoded, in both the HookURL and the direct API modes. Before, only the token was removed, so an endpoint that echoed its request headers wrote the `X-Hook-Secret` value into the log in plain text.
+- Each saved secret has a tick box beside it on the settings screen that saves an empty value, so a stored secret can be cleared without touching the database. An empty box still means "keep the saved value".
+
+### Changed
+- The package manifest no longer carries a `<php_minimum>` element. The package format does not define one, so the checker reported it as unknown; the sub-extension manifests are unchanged.
+- Every PHP file in the package now opens with the full GPL notice: copyright line, `@license` line, the terms of the licence in full, and `SPDX-License-Identifier: GPL-2.0-or-later`. All 32 files carry it, the component's seven included.
+- The package ships its own en-GB language file, `language/en-GB/en-GB.pkg_whats360_order_alerts.sys.ini`, declared in the package manifest.
+- Deprecated Joomla calls are replaced with the forms Joomla 6 keeps: `Factory::getConfig()` and `Factory::getLanguage()` are read from the application object, and `Joomla\CMS\Http\HttpFactory::getHttp()` became `Joomla\Http\HttpFactory::getHttp()` on a factory instance. Redirect following is still off on every outgoing request, because each call still passes `['follow_location' => 0]`.
+- The character list `trim()` uses on an AI answer is written without the hexadecimal and octal escapes the checker reads as obfuscation. The same characters are trimmed.
+
+### Unchanged
+- The send path, the event switches, the log columns, the templates and the screens.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.14.zip`, 129,344 bytes, MD5 `11004317fab78de00119c86739a4151d`, SHA-256 `9301d91584c6f9fd8c2f14d697c1e0b3f730e538e7a5c1fc44a87585b884b6ac`.
+- Eight entries: the package manifest, `script.php`, `license.txt`, `updates.xml`, the package language file, then `plg_system_whats360` 1.5.14, `plg_hikashop_whats360` 1.5.14 and `com_notivane` 1.1.2.
+- `com_notivane` keeps its name and its 1.1.2 version; its zip was rebuilt only because its seven PHP files carry the notice.
+- Against 1.5.13 (`f86695bd4330a7e06aa21211dbba9ca54c831b9fc6551dee622d1aaeb4623eed`) the only differences are the removed file, the added language file, the GPL notice in every PHP file, the deprecation and trim changes, and the version strings.
+
+### Tested on this build
+- Not tested on a site at the time of publishing. What was checked on the file itself: the manifest is the first entry, the archive hashes to the values above, its manifest declares element `pkg_whats360_order_alerts` and version 1.5.14, and the update file it ships announces 1.5.14.
+
 ## [1.5.13] - December 8, 2026
 
 ### Fixed

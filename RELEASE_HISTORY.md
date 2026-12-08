@@ -6,6 +6,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.14 | December 8, 2026 | Patch: the JED review fixes - the stray updates.xml out, an unsupported php_minimum out, the GPL notice in all 32 PHP files, a package language file, the deprecated Joomla calls moved to their Joomla 6 forms - on top of 1.5.13's secret and customer-name fixes | Published as GitHub Release v1.5.14 | GitHub Release v1.5.14 |
 | 1.5.13 | December 8, 2026 | Patch: the customer name is read from the HikaShop order's billing address, every secret is removed from the log's answer, and each saved secret can be cleared from the settings screen | Published as GitHub Release v1.5.13 | GitHub Release v1.5.13 |
 | 1.5.12 | December 8, 2026 | Patch: the duplicate guard also counts an unconfirmed 2xx attempt | Published as GitHub Release v1.5.12 | GitHub Release v1.5.12 |
 | 1.5.11 | December 7, 2026 | Patch: installer script class names for the package and the system plugin, manifest first in the archive, the reports file and two empty folders removed again | Published as GitHub Release v1.5.11 | GitHub Release v1.5.11 |
@@ -15,6 +16,20 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.14 - December 8, 2026
+
+- Version number: 1.5.14.
+- Update type: patch. No change to the send path, the event switches, the templates, the log columns or the screens.
+- Package element: `pkg_whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.14.zip`, 129,344 bytes, MD5 `11004317fab78de00119c86739a4151d`, SHA-256 `9301d91584c6f9fd8c2f14d697c1e0b3f730e538e7a5c1fc44a87585b884b6ac`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.14
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Contents: `plg_system_whats360` 1.5.14, `plg_hikashop_whats360` 1.5.14, `com_notivane` 1.1.2, plus the package's own en-GB language file.
+- Changes: the Joomla Extensions Directory checker's findings on the 1.5.12 package are fixed. The stray `updates.xml` that shipped inside the system plugin is gone - the manifest never declared it, so it never installed, and it announced a 1.2.6 address nothing pointed at. The package manifest no longer carries the `<php_minimum>` element the package format does not define. Every PHP file in the package, all 32, opens with the full GPL notice and an SPDX identifier. The package ships its own en-GB language file, declared in the manifest. The deprecated `Factory::getConfig()`, `Factory::getLanguage()` and `Joomla\CMS\Http\HttpFactory::getHttp()` calls are replaced with their Joomla 6 forms, with `follow_location` still set to 0 on every outgoing request. The `trim()` character list in the AI service is written without hexadecimal or octal escapes, trimming the same characters.
+- Carried over from 1.5.13: the customer name is read from the HikaShop order's billing address, every secret is removed from the log's answer, and each saved secret can be cleared from the settings screen.
+- Against 1.5.13 the only differences are the removed file, the added language file, the GPL notice in every PHP file, the deprecation and trim changes, and the version strings.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml serves 1.5.14.
 
 ## 1.5.13 - December 8, 2026
 
