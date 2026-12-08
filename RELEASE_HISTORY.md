@@ -6,6 +6,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.13 | December 8, 2026 | Patch: the customer name is read from the HikaShop order's billing address, every secret is removed from the log's answer, and each saved secret can be cleared from the settings screen | Published as GitHub Release v1.5.13 | GitHub Release v1.5.13 |
 | 1.5.12 | December 8, 2026 | Patch: the duplicate guard also counts an unconfirmed 2xx attempt | Published as GitHub Release v1.5.12 | GitHub Release v1.5.12 |
 | 1.5.11 | December 7, 2026 | Patch: installer script class names for the package and the system plugin, manifest first in the archive, the reports file and two empty folders removed again | Published as GitHub Release v1.5.11 | GitHub Release v1.5.11 |
 | 1.5.10 | December 7, 2026 | Patch: package installer script class name | Withdrawn, does not install: the archive began with a directory entry, so Joomla could not detect the manifest | GitHub Release v1.5.10 |
@@ -14,6 +15,20 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.13 - December 8, 2026
+
+- Version number: 1.5.13.
+- Update type: patch. No change to the send path, the event switches, the templates, the log columns or the screens.
+- Package element: `pkg_whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.13.zip`, 119,239 bytes, MD5 `86a8fceb61e8c340d54c2db6b2ebe8de`, SHA-256 `f86695bd4330a7e06aa21211dbba9ca54c831b9fc6551dee622d1aaeb4623eed`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.13
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Contents: `plg_system_whats360` 1.5.13, `plg_hikashop_whats360` 1.5.13, `com_notivane` 1.1.2.
+- Changes: the customer name now reaches the message on HikaShop. The bridge read it from four places that are all empty when the order events fire, so the message went out as "Hi, thank you for your order ..." with no name. It now comes from the order's billing address - `$order->cart->billing_address` on a fresh order, and the address row the order points at when a status change carries little more than the order id - with the four earlier candidates kept as fallbacks and no name at all still reading correctly.
+- Changes: the answer a send writes to the log has every secret the plugin holds removed from it - the API token, the HookURL secret and the Gemini key, each as sent and URL-encoded - in both modes, where before only the token was removed. Each saved secret also has a tick box beside it on the settings screen that saves an empty value, so a stored secret can be cleared without touching the database; an empty box still keeps the saved value.
+- Against 1.5.12 the only differences are those three fixes, the three language files that carry the two new labels, and the version strings.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml serves 1.5.13.
 
 ## 1.5.12 - December 8, 2026
 
