@@ -6,6 +6,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.12 | December 8, 2026 | Patch: the duplicate guard also counts an unconfirmed 2xx attempt | Published as GitHub Release v1.5.12 | GitHub Release v1.5.12 |
 | 1.5.11 | December 7, 2026 | Patch: installer script class names for the package and the system plugin, manifest first in the archive, the reports file and two empty folders removed again | Published as GitHub Release v1.5.11 | GitHub Release v1.5.11 |
 | 1.5.10 | December 7, 2026 | Patch: package installer script class name | Withdrawn, does not install: the archive began with a directory entry, so Joomla could not detect the manifest | GitHub Release v1.5.10 |
 | 1.5.9 | December 7, 2026 | Package renamed Whats360 Order Alerts; system plugin plus HikaShop bridge; Terms tab; three admin languages | Superseded by 1.5.10, then 1.5.11 | GitHub Release v1.5.9 |
@@ -13,6 +14,19 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.12 - December 8, 2026
+
+- Version number: 1.5.12.
+- Update type: patch. No change to settings, templates, data or the screens.
+- Package element: `pkg_whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.12.zip`, 117,144 bytes, MD5 `cd70533fae443807fc379b75d4fe3a2e`, SHA-256 `a950f9db3b96be8e31419ca14b784fd5d2069661d745ede1aaf8d3ef8ec14db1`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.12
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Contents: `plg_system_whats360` 1.5.12, `plg_hikashop_whats360` 1.5.12, `com_notivane` 1.1.2.
+- Changes: `alreadyLogged()` counts a previous attempt as delivered when it was a confirmed send, and also when the service answered with a 2xx that carried no status the plugin could read, so a repeat of the same order, event and recipient is refused. A definite refusal - no answer, a timeout, a 4xx or a 5xx - still leaves the next attempt free.
+- Against 1.5.11 the only differences are that method and the version strings.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml serves 1.5.12.
 
 ## 1.5.11 - December 7, 2026
 
