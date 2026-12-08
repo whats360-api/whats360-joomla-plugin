@@ -6,6 +6,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.21 | December 9, 2026 | Patch: the automatic retry task is created on a fresh install as well as on an update, the send path refuses a saved address that is not a public host, a retry keeps the customer name, a duplicate check that cannot read the log is logged, and "retry all" reports every row | Published as GitHub Release v1.5.21, pre-release | GitHub Release v1.5.21 |
 | 1.5.20 | December 9, 2026 | Patch: the HikaShop bridge reads the order number, the total and the currency from `#__hikashop_order` for all six events, the internal order id is no longer used as an order number, and a total that cannot be read stays out of the message instead of becoming 0.00 | Published as GitHub Release v1.5.20, pre-release | GitHub Release v1.5.20 |
 | 1.5.19 | December 9, 2026 | Patch: the four changes the published 1.5.18 package was missing - the log screen's retry buttons, the translated database error, the translated failure headline and the Guide-tab first-run card - with `com_notivane` 1.1.3 and a build that packs every file and checks each archive against its tree | Published as GitHub Release v1.5.19, pre-release | GitHub Release v1.5.19 |
 | 1.5.18 | December 9, 2026 | Patch: a complete default message for each of the six events, the single message is no longer sent for every event, the AI drafts into the box of the chosen event and language and can draft every template, check lines under the settings that must be right, and the medium and light fixes from the 1.5.17 review | Published as GitHub Release v1.5.18, pre-release | GitHub Release v1.5.18 |
@@ -21,6 +22,20 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.21 - December 9, 2026
+
+- Version number: 1.5.21.
+- Update type: patch. Same templates, screens, settings and log columns as 1.5.20, plus one new log column (`customer_name`) that is added to an existing table the same way `attempts` and `next_try` are.
+- Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.21.zip`, 162,133 bytes, MD5 `b12ab3b52c63230de5b4a6ae4951cd3d`, SHA-256 `a6ec5b635483212b7c473db5faf6b5885e937317ac032ba572147438c43095e6`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.21, published as a pre-release.
+- Contents: `plg_system_whats360` 1.5.21, `plg_hikashop_whats360` 1.5.21, `com_notivane` 1.1.3 (byte-identical to the one in 1.5.20), plus the package's own en-GB language file.
+- Changes: the automatic retry task is added on install, on update and in postflight, with one guard so it is never added twice; the send path refuses a saved address that is not a public host, on the order path as the test button already did; a retry sends the customer name the row was written with, which the new `customer_name` column keeps; a duplicate check that cannot read the log table writes a warning to the Joomla log; "retry all" returns every row it tried and counts its result by the rows that went; the scheduler names the routine in all three languages; and three cleanups from the review (a dead assignment, a dead branch, a wrong docblock).
+- Why it exists: the review of 1.5.20 found that a fresh install got no automatic retry at all, because `scheduleTask()` was called from `update()` only. It also found that the public-host check the test button applies was missing from the path that actually sends an order message, that a retried message carried an empty name field, and that two guards passed in silence when the log table could not be read.
+- Corrected record: the 1.5.18 entry in CHANGELOG.md said the retry task "is created on install". It was created on update only; that sentence is corrected in place and the fix is in this build.
+- Tested: all 37 PHP files lint clean on PHP 8.3 and 8.4, the four archives pass `unzip -t`, each nested archive is byte-identical to the tree it was built from, the `com_notivane` archive is byte-identical to the one shipped in 1.5.20, and the three release files download from GitHub with the sizes and the SHA-256 above. Not tested on this build: install, uninstall, a live send, the retry buttons and the scheduler task on a real site, which belong to the checks that follow it.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml has not been updated for 1.5.21 and still serves an older listing.
 
 ## 1.5.20 - December 9, 2026
 
