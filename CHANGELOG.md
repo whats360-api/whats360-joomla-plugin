@@ -6,6 +6,60 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.19] - December 9, 2026
+
+The published 1.5.18 package did not contain four changes that were written for it and listed in its own entry below. This build ships them, and the build step that dropped them is gone.
+
+### Fixed (the package)
+- The log screen's retry buttons and the translated database error were not inside the published 1.5.18 package: the package script copied the previous component archive instead of building the current source. `com_notivane` is 1.1.3 now, built from the source, and carries the retry button on every failed row, the retry-all button with the count and the confirmation, the `COM_NOTIVANE_RETRY*` language keys, and `LogsModel`, which shows one translated sentence and sends the database's own text to the Joomla log.
+- The translated failure headline (`src/Service/Api.php`, `codeMessage()`) and the first-run card with its two links on the Guide tab (`fields/guide.php`) were also missing from the published 1.5.18 package. Both are in this one.
+
+### Changed
+- The build packs every file of each of the three trees and, after building, compares each archive with the tree it came from, so a file left out of the build stops it instead of shipping silently.
+- `com_notivane` is 1.1.3. Its manifest version moved with the change so an installed site and the checks that follow it can tell the new component from the old one.
+
+Nothing else changed: the templates, the screens, the settings, the send path and the log columns are the same as in 1.5.18.
+
+## [1.5.18] - December 9, 2026
+
+### Added
+- Each of the six order events has a complete default message of its own in each of the three languages, eighteen texts in all, so a fresh install can send a proper message for `order_created`, `order_confirmed`, `order_shipped`, `order_delivered`, `order_cancelled` and `order_refunded` without the owner writing anything. They share one short WhatsApp tone, the Egyptian Arabic is written in Egyptian and the `ar-AA` copy in formal Arabic, and they use the existing placeholders only: `{customer_name}`, `{order_number}`, `{order_total}`, `{order_currency}`, `{site_name}`.
+- A note at the top of the event switches saying that only `order_created` is on after install, and that a new store sends nothing else until the other switches are turned on one by one.
+- A note at the top of the Templates tab saying that an empty box sends the built-in text for that event, not the message on the Plugin tab.
+- A check line under the token, the device, the HookURL, the Gemini key and the model, saying whether the saved value can work, drawn the same way on every screen (`src/Service/Notice.php`, `fields/check.php`).
+- A "Draft every template" button next to the AI button: it writes a draft into every template box, each in its own language, keeps going when one fails, and lists each failure with the event and the language.
+- The `delivered` event in the Stores tab listing.
+- A retry button on every failed row in the log screen and a second button over the table that repeats every failed row: it shows how many rows it will send, asks for a confirmation, sends them one after another, keeps going when one fails, and reports how many succeeded and how many failed. Both send the text stored in the row to the address stored in the row and update that same row: no new row, no new event. They skip the same-text check, because a button press is a decision, and they never skip the already-sent check.
+- The automatic retry: a task in Joomla's own scheduler (`com_scheduler`, type `plg_system_whats360.retry`) that repeats failed rows on its own. Transport and server failures only (no answer, a timeout, a 5xx), three attempts at most, rows from the last 24 hours, one pass at a time, and nothing at all when the switch is off. It is created on install and removed on uninstall.
+- A switch for the automatic retry and a setting for the minutes between attempts, on the Plugin tab.
+- A first-run card at the top of the settings screen: the five steps from an empty install to a message that arrives, in order, each with a tick once its saved value is there, the Whats360 account page and the Google AI Studio keys page as links, and the card closing itself when all five are done (`fields/wizard.php`, `src/Service/Steps.php`). It needs no state of its own: the saved settings are the state. The same card is drawn again on the Guide tab, and the two links are in that tab's link list.
+
+### Fixed
+- The single message on the Plugin tab was sent for all six events when the per-event boxes were empty, so one order produced five messages with the same text. It is the message for `order_created` only now, and every other event reads its own text.
+- Two events on one order that would send exactly the same words send once: the second is written to the log as `PLG_SYSTEM_WHATS360_SKIP_SAME_TEXT` instead of being sent.
+- The AI button wrote its draft into `jform[params][template]` only, whatever event was selected. It writes into the box for the selected event and language, refuses with a clear message when there is no such box, says where the text went, and the undo link puts back every box it changed.
+- The AI draft rewrites the text already in that box instead of ignoring it, and keeps its placeholders.
+- `onWhats360OrderAlert` accepts the event object the Joomla dispatcher hands a listener as well as the plain array, and the HikaShop bridge dispatches through `getDispatcher()->dispatch()` instead of the deprecated `triggerEvent()`.
+- The log table is created with the syntax of the database the site runs on, and a failure there is reported instead of stopping the installation.
+- The test button no longer posts seven fields the server ignores, its messages are translated, and it says that it uses the saved settings only.
+- A number that still starts with a zero after the international prefix is refused with `SKIP_BAD_NUMBER` instead of being sent to an address nobody owns.
+- The HTTP answer, the Gemini answer and the last-attempt panel no longer put a raw exception or an English sentence in front of the owner.
+- The last-attempt panel, the test button and the AI panel draw the same message block.
+- `enablePlugin()` in the package script only touches the `system` and `hikashop` copies of the plugin, and the plugin's installer script no longer drops the log table a third time.
+
+### Fixed (the second pass)
+- The headline of a failed send is our own translated sentence now, chosen from the HTTP code (`src/Service/Api.php`, `codeMessage()`); the service's own words stay in the response column of the log and under the answer panel.
+- A Gemini failure no longer puts the provider's English text in the headline; it goes to the Joomla log.
+- The log screen no longer shows a raw database exception: the reason goes to the Joomla log and the screen gets one translated sentence (`LogsModel::reportError()`).
+- The log table is created with `DEFAULT ''` instead of `DEFAULT ""`, which failed on a database running with `ANSI_QUOTES`.
+- The plugin's uninstall SQL ships for PostgreSQL as well, so removing only the plugin leaves no table behind there either.
+- The install and uninstall messages are translated instead of English (`script.php`).
+
+### Changed
+- The package manifest and both plugin manifests are 1.5.18, with a full `creationDate`, and `updates.xml` announces 1.5.18.
+- Five files are new in this version: `src/Service/Notice.php`, `src/Service/Steps.php`, `src/Service/Retry.php`, `fields/check.php` and `fields/wizard.php`, plus `sql/uninstall.pgsql.utf8.sql`.
+- The new language strings are in en-GB, ar-EG and ar-AA.
+
 ## [1.5.17] - December 8, 2026
 
 ### Fixed
@@ -14,6 +68,14 @@ Dates are the dates recorded for the build or the upload. Where no date is recor
 - A send stopped by the duplicate guard because another request was sending the same message at that moment writes its own reason, `PLG_SYSTEM_WHATS360_SKIP_IN_PROGRESS`, instead of the generic skip line.
 - The template list field reads `template_languages` only when the form is present, so it no longer raises on a page that has no form.
 - The guide tab no longer passes a fifth argument to `JLoader::registerNamespace`.
+
+### Fixed (the second pass)
+- The headline of a failed send is our own translated sentence now, chosen from the HTTP code (`src/Service/Api.php`, `codeMessage()`); the service's own words stay in the response column of the log and under the answer panel.
+- A Gemini failure no longer puts the provider's English text in the headline; it goes to the Joomla log.
+- The log screen no longer shows a raw database exception: the reason goes to the Joomla log and the screen gets one translated sentence (`LogsModel::reportError()`).
+- The log table is created with `DEFAULT ''` instead of `DEFAULT ""`, which failed on a database running with `ANSI_QUOTES`.
+- The plugin's uninstall SQL ships for PostgreSQL as well, so removing only the plugin leaves no table behind there either.
+- The install and uninstall messages are translated instead of English (`script.php`).
 
 ### Changed
 - The package manifest and both plugin manifests are 1.5.17, and `updates.xml` announces 1.5.17 with 1.5.17 download addresses.
@@ -221,5 +283,6 @@ The five lifecycle transitions (confirmed, shipped, delivered, cancelled, refund
 ### Notes
 - Shipped a component manifest without `<element>`, so Joomla installed the component under the wrong name and the log screen answered HTTP 500. Replaced by 1.2.4.
 
+[1.5.18]: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.18
 [1.2.7]: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.2.7
 [1.2.4]: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.2.4
