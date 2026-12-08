@@ -6,6 +6,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.20 | December 9, 2026 | Patch: the HikaShop bridge reads the order number, the total and the currency from `#__hikashop_order` for all six events, the internal order id is no longer used as an order number, and a total that cannot be read stays out of the message instead of becoming 0.00 | Published as GitHub Release v1.5.20, pre-release | GitHub Release v1.5.20 |
 | 1.5.19 | December 9, 2026 | Patch: the four changes the published 1.5.18 package was missing - the log screen's retry buttons, the translated database error, the translated failure headline and the Guide-tab first-run card - with `com_notivane` 1.1.3 and a build that packs every file and checks each archive against its tree | Published as GitHub Release v1.5.19, pre-release | GitHub Release v1.5.19 |
 | 1.5.18 | December 9, 2026 | Patch: a complete default message for each of the six events, the single message is no longer sent for every event, the AI drafts into the box of the chosen event and language and can draft every template, check lines under the settings that must be right, and the medium and light fixes from the 1.5.17 review | Published as GitHub Release v1.5.18, pre-release | GitHub Release v1.5.18 |
 | 1.5.17 | December 8, 2026 | Patch: the settings test button uses the saved settings only, a saved address that is not https is refused in the send path, the duplicate-guard skip has its own log reason, and two smaller fixes | Published as GitHub Release v1.5.17, pre-release | GitHub Release v1.5.17 |
@@ -20,6 +21,19 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.20 - December 9, 2026
+
+- Version number: 1.5.20.
+- Update type: patch. Same templates, screens, settings, retry task, send path and log columns as 1.5.19. The changes are in the HikaShop bridge and in how the message values are filled.
+- Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.20.zip`, 164,547 bytes, MD5 `557f805e382f549f043e7292ad4b2b99`, SHA-256 `ad1f05ee9d0ec0d58aac15b523fe14a3cc1303bdeb296884e37f6233a75610ec`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.20, published as a pre-release.
+- Contents: `plg_system_whats360` 1.5.20, `plg_hikashop_whats360` 1.5.20, `com_notivane` 1.1.3, plus the package's own en-GB language file.
+- Changes: the bridge reads `order_number`, `order_full_price` and `order_currency_id`, with `order_lang`, from `#__hikashop_order` by the order id for all six events, and the event object supplies the order id only; `{order_number}` is no longer filled with the internal order id; `{order_total}` is empty rather than `0.00` when no amount is available; the log's reason column names the placeholders that had no value (`PLG_SYSTEM_WHATS360_REASON_EMPTY`).
+- Why it exists: two defects were seen in log lines from a real 1.5.19 site. The bridge built the message from the event object, and HikaShop hands a status change an object holding only the columns that save touched, so the order number and the total were missing or wrong for every event except `order_created`. The template engine then hid the missing number by putting the internal order id in its place, and hid the missing total as `0.00`. All six events now read one row from the order table.
+- Tested: all 37 PHP files lint clean on PHP 8.3 and 8.4, the four archives pass `unzip -t`, each nested archive is byte-identical to the tree it was built from, and the three release files download from GitHub with the sizes and the SHA-256 above. Not tested on this build: install, uninstall, a live send and the retry buttons on a real site, which belong to the checks that follow it.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml has not been updated for 1.5.20 and still serves an older listing.
 
 ## 1.5.19 - December 9, 2026
 
