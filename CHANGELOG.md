@@ -6,6 +6,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.17] - December 8, 2026
+
+### Fixed
+- The test button on the settings screen uses only the saved settings. It reads the mode, the address, the token, the HookURL secret, the device and the recipients from the saved parameters and ignores anything the request sends. Before, the request could carry its own address, so whoever may edit the plugin could have a saved secret sent to a host of their choosing without ever reading it on screen. The `core.manage` check on `com_plugins` and the CSRF token check are unchanged.
+- A saved address that is not `https` is refused in the send path itself, in both modes, before anything is dialled: the API request and the HookURL send both return `PLG_SYSTEM_WHATS360_ERR_HTTPS`, and the log gets that translated line. Neither the token nor the HookURL secret leaves the site.
+- A send stopped by the duplicate guard because another request was sending the same message at that moment writes its own reason, `PLG_SYSTEM_WHATS360_SKIP_IN_PROGRESS`, instead of the generic skip line.
+- The template list field reads `template_languages` only when the form is present, so it no longer raises on a page that has no form.
+- The guide tab no longer passes a fifth argument to `JLoader::registerNamespace`.
+
+### Changed
+- The package manifest and both plugin manifests are 1.5.17, and `updates.xml` announces 1.5.17 with 1.5.17 download addresses.
+
+### Unchanged
+- The review findings held back from this version are untouched. `com_notivane` stays at 1.1.2. The templates, the log columns, the screens and the settings are as in 1.5.16.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.17.zip`, 130,497 bytes, MD5 `ba1bf35c6c18e3dd30a73c1da4780258`, SHA-256 `45d89aa3f902370ab402689d41cb727c0974337c73aabd26f596a9d9ee7658a2`.
+- Eight files: the package manifest, `script.php`, `license.txt`, `updates.xml`, the package language file, then `plg_system_whats360` 1.5.17, `plg_hikashop_whats360` 1.5.17 and `com_notivane` 1.1.2.
+- Against 1.5.16 (`2967f883ac91feb2520a28dafeeb91ef5b7651e68baeda0afa4a2ca5d6475e6e`) the only differences are 15 files: the package manifest, `updates.xml`, the two plugin manifests, three service and extension files, two field files and six language files.
+
+### Tested on this build
+- All 32 PHP files pass `php -l` and `token_get_all` with `TOKEN_PARSE` on PHP 8.3 and PHP 8.4.
+- The changed send-path behaviour was exercised outside Joomla: a saved address that is not `https` is refused in both modes with no token or secret in the answer, and the settings test button ignores an address, token, secret, device and recipients supplied with the request.
+- Not tested: install and uninstall on a site, and a live send. Both belong to the checks that follow this build.
+
 ## [1.5.15] - December 8, 2026
 
 ### Fixed
