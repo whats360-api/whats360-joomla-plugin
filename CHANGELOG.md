@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.12] - December 8, 2026
+
+### Fixed
+- The duplicate guard also counts an attempt the service answered with a 2xx that carried no status the plugin could read. That message may have gone out, so a repeat of the same order, event and recipient is refused. Before, only a row with status `sent` blocked a repeat, and an unconfirmed attempt left the next one free, so the same message could go to the customer twice.
+- A definite refusal still leaves the next attempt free: no answer, a timeout, a 4xx or a 5xx means nothing was sent.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.12.zip`, 117,144 bytes, MD5 `cd70533fae443807fc379b75d4fe3a2e`, SHA-256 `a950f9db3b96be8e31419ca14b784fd5d2069661d745ede1aaf8d3ef8ec14db1`.
+- Seven entries: the package manifest, `script.php`, `license.txt`, `updates.xml`, then `plg_system_whats360` 1.5.12, `plg_hikashop_whats360` 1.5.12 and `com_notivane` 1.1.2.
+- The only differences from 1.5.11 are `alreadyLogged()` in `plg_system_whats360/src/Extension/Whats360.php` and the version strings.
+
+### Tested on this build
+- No test rows for 1.5.12 at the time of publishing. What was checked on the file itself: the manifest is the first entry, the archive hashes to the values above, its manifest declares element `pkg_whats360_order_alerts`, version 1.5.12 and PHP 8.1, and the update file it ships announces 1.5.12.
+
 ## [1.5.11] - December 7, 2026
 
 ### Fixed
