@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.13] - December 8, 2026
+
+### Fixed
+- The customer name now reaches the message on HikaShop. The bridge read the name from `$order->customer->name`, `$order->order_user->name`, `order_user_name` and `customer_name`, and all four are empty at the moment the order events fire, so the default template sent "Hi, thank you for your order B3R8..." with no name in it. The name is now taken from the order's billing address - `$order->cart->billing_address` on a fresh order, the address row the order points at when a status change hands over little more than the order id - in HikaShop's own first, middle, last order. The four earlier candidates stay as fallbacks, and an order with no address at all still sends a message that reads correctly, without a name.
+
+### Security
+- Every secret the plugin holds is now removed from the answer a send writes to the log. Before, only the API token was removed, so a HookURL endpoint that echoes its request headers - an ordinary thing to build - would write the `X-Hook-Secret` value into the log's answer column in plain text, where a Super User can read it and where it stays. The token, the HookURL secret and the Gemini key are all removed now, each as it was sent and URL-encoded, in both the HookURL and the direct API modes.
+- Each saved secret can be removed from the settings screen. A tick box beside the API token, the HookURL secret and the Gemini key saves an empty value when it is ticked, so a secret that was saved once no longer needs a database edit to remove. An empty box still means "keep the saved value", as before.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.13.zip`, 119,239 bytes, MD5 `86a8fceb61e8c340d54c2db6b2ebe8de`, SHA-256 `f86695bd4330a7e06aa21211dbba9ca54c831b9fc6551dee622d1aaeb4623eed`.
+- Seven entries: the package manifest, `script.php`, `license.txt`, `updates.xml`, then `plg_system_whats360` 1.5.13, `plg_hikashop_whats360` 1.5.13 and `com_notivane` 1.1.2.
+- The only differences from 1.5.12 are `src/Service/Api.php`, `src/Service/Sender.php`, `src/Extension/Whats360.php`, `fields/secret.php`, `fields/aikey.php` and the three language files in the system plugin, `src/Extension/Whats360.php` in the HikaShop bridge, and the version strings.
+
+### Tested on this build
+- Not tested on a site at the time of publishing. What was checked on the file itself: the manifest is the first entry, the archive hashes to the values above, its manifest declares element `pkg_whats360_order_alerts`, version 1.5.13 and PHP 8.1, and the update file it ships announces 1.5.13.
+
 ## [1.5.12] - December 8, 2026
 
 ### Fixed
