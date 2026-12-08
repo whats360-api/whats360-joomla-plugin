@@ -6,6 +6,35 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.15] - December 8, 2026
+
+### Fixed
+- The HTTP answer from the service and from Gemini is read with `getStatusCode()` and `getBody()`. The three services (`Ai.php`, `Api.php`, `Sender.php`) read `$response->code` and `$response->body` before, properties the Joomla 5 and 6 response object does not carry.
+- The package language file sits where the package manifest declares it: `language/en-GB.pkg_whats360_order_alerts.sys.ini`. In 1.5.14 the file was nested one folder deeper, at `language/en-GB/en-GB.pkg_whats360_order_alerts.sys.ini`, so the declared path did not exist.
+
+### Unchanged
+- The send path, the event switches, the log columns, the templates, the screens and every setting.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.15.zip`, 129,350 bytes, MD5 `1bd9f016e08aed7bbe3823d1ff875ba7`, SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d`.
+- Eight files: the package manifest, `script.php`, `license.txt`, `updates.xml`, the package language file, then `plg_system_whats360` 1.5.15, `plg_hikashop_whats360` 1.5.15 and `com_notivane` 1.1.2.
+- Against 1.5.14 (`9301d91584c6f9fd8c2f14d697c1e0b3f730e538e7a5c1fc44a87585b884b6ac`) the only differences are the four response reads, the language file's path, and the version strings.
+
+### Tested on this build
+
+Tested on the package with SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d` (129,350 bytes), on real storefront orders:
+
+- Joomla 6.2.2 with HikaShop 6.8.3: 1.5.14 was uninstalled and 1.5.15 installed fresh. Four extension records, both plugins enabled, log table created.
+- A real order and a status change each reached the endpoint and were answered HTTP 200.
+- The duplicate guard refused a repeat per order, per event and per number.
+- The six lifecycle events fired in order on one order. A switched-off event wrote no row, two recipients got two rows, and an unknown status wrote nothing.
+- The hook secret is masked in the log and the clear control works. A 302 is not followed, a guest is refused, a Manager is refused with 403, and a request without the CSRF token is refused.
+- All five placeholders resolved, and an Arabic order took the Arabic template.
+- An order created in the back office fired `order_created`.
+- JED Checker 3.3.0 reported no errors and no warnings, with one informational notice.
+- Joomla 5.4.7 and Joomla 6.1.2: install and uninstall clean on both, including the upgrade in place from 1.5.11 to 1.5.15.
+- Not verified: a live send to a real WhatsApp device. No device is linked yet.
+
 ## [1.5.14] - December 8, 2026
 
 ### Fixed
