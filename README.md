@@ -2,21 +2,21 @@
 
 Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when the shop creates an order or changes its status. It listens to the store's order events and never changes an order, a price or a status.
 
-Current version: **1.5.13**. Package element: `pkg_whats360_order_alerts`.
+Current version: **1.5.14**. Package element: `pkg_whats360_order_alerts`.
 
 ## Download
 
 - Stable link, always the newest release: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
-- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.13/pkg_whats360_order_alerts-1.5.13.zip - 119,239 bytes, MD5 `86a8fceb61e8c340d54c2db6b2ebe8de`, SHA-256 `f86695bd4330a7e06aa21211dbba9ca54c831b9fc6551dee622d1aaeb4623eed`
+- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.14/pkg_whats360_order_alerts-1.5.14.zip - 129,344 bytes, MD5 `11004317fab78de00119c86739a4151d`, SHA-256 `9301d91584c6f9fd8c2f14d697c1e0b3f730e538e7a5c1fc44a87585b884b6ac`
 
 Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml
 
 ## What the package installs
 
-| Extension | Type | Version in 1.5.13 | What it is |
+| Extension | Type | Version in 1.5.14 | What it is |
 |---|---|---|---|
-| `plg_system_whats360` | system plugin | 1.5.13 | The settings screen with its five tabs, the send path and the log table |
-| `plg_hikashop_whats360` | HikaShop bridge | 1.5.13 | Listens to HikaShop order events and hands them to the system plugin |
+| `plg_system_whats360` | system plugin | 1.5.14 | The settings screen with its five tabs, the send path and the log table |
+| `plg_hikashop_whats360` | HikaShop bridge | 1.5.14 | Listens to HikaShop order events and hands them to the system plugin |
 | `com_notivane` | component | 1.1.2 | The **Message log** screen under Components |
 
 ## Stores
@@ -42,7 +42,7 @@ The plugin listens to the store's order events and never changes an order, a pri
 ## Requirements
 
 - Joomla 5 or 6. The package manifest targets Joomla 5 and 6.
-- PHP 8.1 or later, declared in the package manifest.
+- PHP 8.1 or later. The package manifest does not declare it: the package format has no element for it, and the Joomla Extensions Directory checker reports one as unknown.
 - A store with orders to send. HikaShop is the bridge in this package.
 - A Whats360 account, a device on it, and either its API token or an Incoming webhook address.
 
@@ -75,7 +75,8 @@ Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-refe
 
 | Version | Date | Status |
 |---|---|---|
-| 1.5.13 | December 8, 2026 | Current. Published as GitHub Release v1.5.13 |
+| 1.5.14 | December 8, 2026 | Current. Published as GitHub Release v1.5.14 |
+| 1.5.13 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.13 |
 | 1.5.12 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.12 |
 | 1.5.11 | December 7, 2026 | Superseded. Published as GitHub Release v1.5.11 |
 | 1.5.10 | December 7, 2026 | Withdrawn. Its archive order stopped Joomla detecting the manifest, so it does not install |
