@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.20] - December 9, 2026
+
+A message about an order could carry the wrong number, the wrong total or no amount at all when the event that started it was a status change rather than the order's creation. This build reads those values from the order row itself, for all six events.
+
+### Fixed
+- The HikaShop bridge took `order_number`, `order_full_price` and `order_currency_id` from the event object. HikaShop raises its status events with an object that holds only the columns the save touched, so a message for a confirmed, shipped, delivered, cancelled or refunded order could go out with no number, a missing total or the wrong currency. `src/Extension/Whats360.php` in `plg_hikashop_whats360` now reads those three columns, and `order_lang`, from `#__hikashop_order` by the `order_id` the event carries; the event object supplies the order id and nothing else. One read serves all six events: `orderRow()` is called once, from `fire()`.
+- The template engine filled `{order_number}` with the internal order id when the order had no number. An id where the shop's own number belongs reads to the customer as a mistake by the shop, so that fallback is gone and the placeholder stays empty (`src/Extension/Whats360.php` in `plg_system_whats360`, `values()`).
+- `{order_total}` became `0.00` when no amount was available. It stays empty now unless the value is a real number.
+- A total that cannot be read is left out of the message instead of being sent as zero, and a failed read of the order row is written to the Joomla log with the database's own message.
+
+### Changed
+- The log's reason column names the placeholders that had no value for that message, through the new `PLG_SYSTEM_WHATS360_REASON_EMPTY` key in en-GB, ar-EG and ar-AA, so an empty placeholder is visible in the log instead of being guessed at from the text that went out.
+
+Nothing else changed: the templates, the screens, the settings, the retry task, the send path and the log columns are the same as in 1.5.19.
+
 ## [1.5.19] - December 9, 2026
 
 The published 1.5.18 package did not contain four changes that were written for it and listed in its own entry below. This build ships them, and the build step that dropped them is gone.
