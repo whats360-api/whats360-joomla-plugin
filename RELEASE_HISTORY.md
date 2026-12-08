@@ -6,6 +6,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.17 | December 8, 2026 | Patch: the settings test button uses the saved settings only, a saved address that is not https is refused in the send path, the duplicate-guard skip has its own log reason, and two smaller fixes | Published as GitHub Release v1.5.17, pre-release | GitHub Release v1.5.17 |
 | 1.5.15 | December 8, 2026 | Patch: the HTTP answer is read with getStatusCode() and getBody(), and the package language file sits at the path its manifest declares | Published as GitHub Release v1.5.15 | GitHub Release v1.5.15 |
 | 1.5.14 | December 8, 2026 | Patch: the JED review fixes - the stray updates.xml out, an unsupported php_minimum out, the GPL notice in all 32 PHP files, a package language file, the deprecated Joomla calls moved to their Joomla 6 forms - on top of 1.5.13's secret and customer-name fixes | Published as GitHub Release v1.5.14 | GitHub Release v1.5.14 |
 | 1.5.13 | December 8, 2026 | Patch: the customer name is read from the HikaShop order's billing address, every secret is removed from the log's answer, and each saved secret can be cleared from the settings screen | Published as GitHub Release v1.5.13 | GitHub Release v1.5.13 |
@@ -17,6 +18,19 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.17 - December 8, 2026
+
+- Version number: 1.5.17.
+- Update type: patch. No change to the templates, the log columns, the screens or any setting.
+- Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.17.zip`, 130,497 bytes, MD5 `ba1bf35c6c18e3dd30a73c1da4780258`, SHA-256 `45d89aa3f902370ab402689d41cb727c0974337c73aabd26f596a9d9ee7658a2`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.17, published as a pre-release.
+- Contents: `plg_system_whats360` 1.5.17, `plg_hikashop_whats360` 1.5.17, `com_notivane` 1.1.2, plus the package's own en-GB language file.
+- Changes: the settings test button now takes the mode, address, token, secret, device and recipients from the saved settings and ignores the request; a saved address that is not `https` is refused in the send path in both modes, with `PLG_SYSTEM_WHATS360_ERR_HTTPS` written to the log; a send stopped by the duplicate guard writes `PLG_SYSTEM_WHATS360_SKIP_IN_PROGRESS`; the template list field reads its saved value only when the form is present; the guide tab passes four arguments to `JLoader::registerNamespace`. The two new language strings are in en-GB, ar-EG and ar-AA.
+- Against 1.5.16 the only differences are those changes and the version strings, in 15 files.
+- Tested: all 32 PHP files parse with `token_get_all` `TOKEN_PARSE` and lint clean on PHP 8.3 and 8.4, and the changed send-path behaviour was exercised outside Joomla. Not tested on this build: install, uninstall and a live send, which belong to the checks that follow it.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml has not been updated for 1.5.17 and still serves an older listing.
 
 ## 1.5.15 - December 8, 2026
 
