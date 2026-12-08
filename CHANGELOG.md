@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.21] - December 9, 2026
+
+A site that installed the package for the first time did not get the automatic retry: the scheduled task was only added on an update. This build adds it on install and closes the other findings of the review of 1.5.20.
+
+### Fixed
+- The automatic retry task is created on a fresh install. `scheduleTask()` ran only from `update()` in the installer script of `plg_system_whats360`, so a site that installed 1.5.18 or 1.5.19 directly had no task in `com_scheduler` at all, and the automatic retry never ran there. It now runs from `install()`, `update()` and `postflight()`, and adds nothing when a task of that type is already in the table, so the three call sites cannot produce two tasks.
+- The send path refuses a saved address that is not a public host, which until now only the test button did. A HookURL or a base address on loopback, a private range or a reserved address is refused before any request leaves the server, on the order path too (`Sender::send()`), and the answer is cached per host for the request so an order with several recipients resolves it once.
+- A retry sends the customer name the row was written with. The webhook's name field was empty on every repeated message because the name was never stored; the log table carries `customer_name` now, added to an existing table the same safe way `attempts` and `next_try` are.
+- A duplicate check that cannot read the log table writes a warning to the Joomla log instead of passing in silence (`alreadyLogged()` and `sameTextSent()`).
+- "Retry all" reports every row it tried, counts its result by the rows that went rather than by the rows that failed, and returns the per-row outcome.
+
+### Changed
+- The scheduler's task list names the routine in all three languages (`PLG_SYSTEM_WHATS360_TASK_RETRY`) instead of showing the language key.
+- Three cleanups from the review: a dead assignment in `Sender::post()`, a dead branch in the AI model check, and a docblock on `runRetryTask()` that named a parameter the method does not take.
+
+### Corrected
+- The 1.5.18 entry below said the retry task "is created on install". It was created on update only. The sentence is corrected in place, and the fix itself is in this build.
+
+Nothing else changed: the templates, the screens, the settings, the send path and the log columns are the same as in 1.5.20.
+
 ## [1.5.20] - December 9, 2026
 
 A message about an order could carry the wrong number, the wrong total or no amount at all when the event that started it was a status change rather than the order's creation. This build reads those values from the order row itself, for all six events.
@@ -45,7 +65,7 @@ Nothing else changed: the templates, the screens, the settings, the send path an
 - A "Draft every template" button next to the AI button: it writes a draft into every template box, each in its own language, keeps going when one fails, and lists each failure with the event and the language.
 - The `delivered` event in the Stores tab listing.
 - A retry button on every failed row in the log screen and a second button over the table that repeats every failed row: it shows how many rows it will send, asks for a confirmation, sends them one after another, keeps going when one fails, and reports how many succeeded and how many failed. Both send the text stored in the row to the address stored in the row and update that same row: no new row, no new event. They skip the same-text check, because a button press is a decision, and they never skip the already-sent check.
-- The automatic retry: a task in Joomla's own scheduler (`com_scheduler`, type `plg_system_whats360.retry`) that repeats failed rows on its own. Transport and server failures only (no answer, a timeout, a 5xx), three attempts at most, rows from the last 24 hours, one pass at a time, and nothing at all when the switch is off. It is created on install and removed on uninstall.
+- The automatic retry: a task in Joomla's own scheduler (`com_scheduler`, type `plg_system_whats360.retry`) that repeats failed rows on its own. Transport and server failures only (no answer, a timeout, a 5xx), three attempts at most, rows from the last 24 hours, one pass at a time, and nothing at all when the switch is off. It is created on install and on update, and removed on uninstall. (Corrected in 1.5.21: it was created on update only, so a site that installed 1.5.18 or 1.5.19 directly had no task until an update ran. 1.5.21 adds it on install as well.)
 - A switch for the automatic retry and a setting for the minutes between attempts, on the Plugin tab.
 - A first-run card at the top of the settings screen: the five steps from an empty install to a message that arrives, in order, each with a tick once its saved value is there, the Whats360 account page and the Google AI Studio keys page as links, and the card closing itself when all five are done (`fields/wizard.php`, `src/Service/Steps.php`). It needs no state of its own: the saved settings are the state. The same card is drawn again on the Guide tab, and the two links are in that tab's link list.
 
