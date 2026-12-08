@@ -6,6 +6,8 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
+| 1.5.19 | December 9, 2026 | Patch: the four changes the published 1.5.18 package was missing - the log screen's retry buttons, the translated database error, the translated failure headline and the Guide-tab first-run card - with `com_notivane` 1.1.3 and a build that packs every file and checks each archive against its tree | Published as GitHub Release v1.5.19, pre-release | GitHub Release v1.5.19 |
+| 1.5.18 | December 9, 2026 | Patch: a complete default message for each of the six events, the single message is no longer sent for every event, the AI drafts into the box of the chosen event and language and can draft every template, check lines under the settings that must be right, and the medium and light fixes from the 1.5.17 review | Published as GitHub Release v1.5.18, pre-release | GitHub Release v1.5.18 |
 | 1.5.17 | December 8, 2026 | Patch: the settings test button uses the saved settings only, a saved address that is not https is refused in the send path, the duplicate-guard skip has its own log reason, and two smaller fixes | Published as GitHub Release v1.5.17, pre-release | GitHub Release v1.5.17 |
 | 1.5.15 | December 8, 2026 | Patch: the HTTP answer is read with getStatusCode() and getBody(), and the package language file sits at the path its manifest declares | Published as GitHub Release v1.5.15 | GitHub Release v1.5.15 |
 | 1.5.14 | December 8, 2026 | Patch: the JED review fixes - the stray updates.xml out, an unsupported php_minimum out, the GPL notice in all 32 PHP files, a package language file, the deprecated Joomla calls moved to their Joomla 6 forms - on top of 1.5.13's secret and customer-name fixes | Published as GitHub Release v1.5.14 | GitHub Release v1.5.14 |
@@ -18,6 +20,34 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.6 | In test, date not recorded | Minor: added the Guide tab | Superseded by 1.2.7 before submission | Not archived |
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
+
+## 1.5.19 - December 9, 2026
+
+- Version number: 1.5.19.
+- Update type: patch. Same templates, screens, settings, send path and log columns as 1.5.18. The only changes are the four that were written for 1.5.18 but were not inside its package, plus the build step that dropped them.
+- Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.19.zip`, 163,529 bytes, MD5 `c5ac6779cffcfa17cc672657513ae2ff`, SHA-256 `02605454f4ce1c3902e8f46344d5a69a741f2321513aa7eae29d98a8d0f4fd5b`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.19, published as a pre-release.
+- Contents: `plg_system_whats360` 1.5.19, `plg_hikashop_whats360` 1.5.19, `com_notivane` 1.1.3, plus the package's own en-GB language file.
+- Changes: the log screen carries a retry button on every failed row and a retry-all button that shows how many rows it will send and asks before it sends them; the log screen's database error is one translated sentence with the database's own text in the Joomla log; a failed send's headline is the plugin's own translated sentence instead of the service's English text; the first-run card is drawn on the Guide tab as well, with the account page and Google AI Studio links. `com_notivane` moved from 1.1.2 to 1.1.3 for those two changes.
+- Why it exists: the published 1.5.18 package was built by a script that copied the previous `com_notivane` archive instead of building the current source, and its list of plugin files did not include `src/Service/Api.php` or `fields/guide.php`. So four changes listed in the 1.5.18 entry below were not in the 1.5.18 package. The build used here packs every file of each tree and compares each archive with its tree after building.
+- Tested: all 37 PHP files lint clean on PHP 8.3 and 8.4, the four archives pass `unzip -t`, each nested archive is byte-identical to the tree it was built from, and the three release files download from GitHub with the sizes and the SHA-256 above. Not tested on this build: install, uninstall, a live send and the retry buttons on a real site, which belong to the checks that follow it.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml has not been updated for 1.5.19 and still serves an older listing.
+
+## 1.5.18 - December 9, 2026
+
+- Version number: 1.5.18.
+- Update type: patch. The screens gain notes and check lines, the AI button gains a second button, and the message each event sends changes: the single message on the Plugin tab is no longer sent for every event. No change to the log columns, the recipients, the send path or the API.
+- Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
+- Package file: `pkg_whats360_order_alerts-1.5.18.zip`, 163,319 bytes, MD5 `c75cf1c2d3520d9f7f0b032563ef8db6`, SHA-256 `5e60ee84bf406724b9d400761e10c173de6f78b24ba1718eb948051f2d032427`.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.18, published as a pre-release.
+- Contents: `plg_system_whats360` 1.5.18, `plg_hikashop_whats360` 1.5.18, `com_notivane` 1.1.2, plus the package's own en-GB language file.
+- Changes: every one of the six order events has its own complete default message in each of the three languages (18 texts, the same five placeholders, short WhatsApp wording), and the single message on the Plugin tab is read for `order_created` only; two events on one order that would say exactly the same words send once; the AI button writes into the box of the selected event and language and a new button drafts every template box in its own language, with undo for every box it changed; the AI draft rewrites the text already in the box and keeps its placeholders; the HikaShop bridge dispatches through the Joomla dispatcher; the log table is created in the syntax of the site's own database and a failure there is reported instead of stopping the install; the test button no longer posts fields the server ignores; a local number that starts with a zero is refused; no raw exception reaches the owner on any screen; check lines under the token, device, HookURL, Gemini key and model; notes at the top of the event switches and the Templates tab; a first-run card on top of the settings screen with the five setup steps, a tick per step from the saved settings, the account and Google AI Studio links, closing itself when the five are done and drawn again on the Guide tab; a retry button on every failed row in the log screen and a second button that repeats every failed row after showing the count and asking; the automatic retry as a task in Joomla's own scheduler (transport and server failures only, three attempts, rows from the last 24 hours, skipped when the switch is off); and the two columns the retry needs (`attempts`, `next_try`) added to the log table on upgrade without losing a row.
+- Against 1.5.17 the differences are those changes, five new files (`src/Service/Notice.php`, `src/Service/Steps.php`, `src/Service/Retry.php`, `fields/check.php`, `fields/wizard.php`), a PostgreSQL uninstall script, and the version strings.
+- Tested: all 36 PHP files parse with `token_get_all` `TOKEN_PARSE` and lint clean on PHP 8.3 and 8.4, the four archives pass `unzip -t`, and every language key the code asks for exists in en-GB, ar-EG and ar-AA. Not tested on this build: install, uninstall, a live send and each template box on a real site, which belong to the checks that follow it.
+- The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml has not been updated for 1.5.18 and still serves an older listing.
+
+- Correction (December 9, 2026): the published 1.5.18 package did not contain the retry buttons on the log screen, the translated database error, the translated failure headline or the Guide-tab first-run card. The build script copied the previous component archive and left two plugin files out of the pack. Those four changes are in 1.5.19; this entry keeps its original text and this note says what was wrong with it.
 
 ## 1.5.17 - December 8, 2026
 
