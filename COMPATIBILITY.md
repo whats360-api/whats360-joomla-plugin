@@ -11,7 +11,7 @@
 
 | Store | Status |
 |---|---|
-| HikaShop | **Built.** The bridge `plg_hikashop_whats360` ships in version 1.5.11 |
+| HikaShop | **Built.** The bridge `plg_hikashop_whats360` ships in version 1.5.15 |
 | VirtueMart | **Planned.** No bridge in a released build, so nothing is tested |
 | J2Store | **Planned.** No bridge in a released build, so nothing is tested |
 | Phoca Cart | **Planned.** No bridge in a released build, so nothing is tested |
@@ -21,10 +21,21 @@ The plugin listens to the store's order events and never changes an order, a pri
 
 ## What was verified
 
-From the test matrix for 1.5.9 (SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`):
+1.5.15 results, from the test matrix for the package with SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d` (129,350 bytes):
 
-- **Package contents, 1.5.11.** The ZIP holds seven entries, the package manifest first, then `script.php`, `license.txt`, `updates.xml` and three extension archives: `plg_system_whats360` 1.5.11, `plg_hikashop_whats360` 1.5.11 and `com_notivane` 1.1.2. Its manifest declares element `pkg_whats360_order_alerts`, version 1.5.11 and PHP 8.1.
-- **Update file, 1.5.11.** The update server the package declares serves 1.5.11 with element `pkg_whats360_order_alerts`, and its download URL resolves to the same bytes as the package.
+- **Clean install, 1.5.15, Joomla 6.2.2 with HikaShop 6.8.3.** 1.5.14 was uninstalled, then 1.5.15 installed fresh: four extension records, both plugins enabled, and the log table created.
+- **Real sends, 1.5.15.** A real order and a status change each reached the endpoint and were answered HTTP 200.
+- **Duplicate guard, 1.5.15.** A repeat is refused per order, per event and per number.
+- **Lifecycle events, 1.5.15.** The six events fired in order on one order; a switched-off event wrote no row; two recipients produced two rows; an unknown status wrote nothing.
+- **Log and access, 1.5.15.** The hook secret is masked in the log and the clear control works; a 302 is not followed; a guest is refused; a Manager is refused with 403; a request without the CSRF token is refused.
+- **Placeholders and language, 1.5.15.** All five placeholders resolved, and an Arabic order took the Arabic template.
+- **Back-office order, 1.5.15.** An order created in the back office fired `order_created`.
+- **JED Checker, 1.5.15.** 3.3.0 reported no errors and no warnings, with one informational notice.
+- **Install and uninstall, 1.5.15, Joomla 5.4.7 and 6.1.2.** Clean on both, including the upgrade in place from 1.5.11 to 1.5.15.
+- **Package contents, 1.5.15.** The ZIP holds eight files, the package manifest first, then `script.php`, `license.txt`, `updates.xml`, the package language file `language/en-GB.pkg_whats360_order_alerts.sys.ini` at the path the manifest declares, and three extension archives: `plg_system_whats360` 1.5.15, `plg_hikashop_whats360` 1.5.15 and `com_notivane` 1.1.2. Its manifest names the package `Whats360 Order Alerts`, carries `<packagename>whats360_order_alerts</packagename>` and version 1.5.15, and declares no `<php_minimum>`: the package format has no element for it.
+- **Update file, 1.5.15.** The update server the package declares serves 1.5.15 under element `pkg_whats360_order_alerts` (the element belongs to the update stream, not to the package manifest), and its download URL resolves to the same bytes as the package.
+1.5.9 results, from the test matrix for SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`:
+
 - **Package contents, 1.5.9.** The ZIP holds `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2, and its manifest declares element `pkg_whats360_order_alerts`, version 1.5.9 and PHP 8.1.
 - **Update file, 1.5.9.** The update server the package declares serves 1.5.9 with element `pkg_whats360_order_alerts`, and the download URL resolves to the same bytes as the package.
 - **Clean install, 1.5.9, Joomla 5 test site.** The installer showed "Installation of the package was successful", and the installed plugin manifest reads back 1.5.9.
@@ -39,7 +50,7 @@ From the test matrix for 1.5.9 (SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24
 
 ## What was not verified
 
-- Install and send on 1.5.11. The matrix records no rows for this build; the package was inspected, not installed. **Needs Verification.**
+- A live send to a real WhatsApp device. No device is linked yet. **Needs Verification.**
 - Joomla 6 with 1.5.9. The 1.5.9 install and send results are from the Joomla 5 test site. **Needs Verification.**
 - HikaShop versions other than the one used in these tests. **Needs Verification.**
 - VirtueMart, J2Store and Phoca Cart. No bridge is built. **Needs Verification.**
