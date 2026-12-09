@@ -30,6 +30,7 @@ The plugin listens to the store's order events and never changes an order, a pri
 - **Install, 1.5.23.** Clean install on the Joomla 6.2.2 site with HikaShop 6.8.3, uninstall with nothing left behind, reinstall, and an upgrade in place.
 - **Delivery, 1.5.23.** The message arrived in the Whats360 inbox, and the provider id in the log matches the message in the inbox.
 - **Package contents and download, 1.5.23.** The ZIP holds eight entries, the package manifest first, then `script.php`, `license.txt`, `updates.xml`, the package language file `language/en-GB.pkg_whats360_order_alerts.sys.ini` at the path the manifest declares, and three extension archives: `plg_system_whats360` 1.5.23, `plg_hikashop_whats360` 1.5.23 and `com_notivane` 1.1.3. The GitHub release asset and the GitHub Pages copy both download as 163,436 bytes with the SHA-256 above.
+- **Update file, 1.5.23.** The update server the package declares, https://whats360-api.github.io/notivane-order-alerts/updates.xml, serves 1.5.23 under element `pkg_whats360_order_alerts`, with a download address that resolves to the 163,436-byte package above, and `targetplatform` `[56]\.[0-9]+`.
 
 1.5.15 results, from the test matrix for the package with SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d` (129,350 bytes):
 
@@ -61,7 +62,6 @@ The plugin listens to the store's order events and never changes an order, a pri
 ## What was not verified
 
 - Joomla 5 with 1.5.23. The acceptance checks were run on Joomla 6.2.2. **Needs Verification.**
-- The hosted update file. https://whats360-api.github.io/notivane-order-alerts/updates.xml still announces 1.5.15, so an installed site is not offered 1.5.23 by Joomla's updater yet. The copy of `updates.xml` inside the 1.5.23 package announces 1.5.23.
 - An unversioned download address. https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip answers 404: the newest release is a pre-release, GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. No stable alias is published for 1.5.23.
 - A live send to a real WhatsApp device. No device is linked yet. **Needs Verification.**
 - Joomla 6 with 1.5.9. The 1.5.9 install and send results are from the Joomla 5 test site. **Needs Verification.**
