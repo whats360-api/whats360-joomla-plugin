@@ -1,6 +1,6 @@
 # The update files
 
-The package carries one update file, and the project publishes another at a fixed address. They are different files and today they do not say the same thing.
+The package carries one update file, and the project publishes another at a fixed address. They are different files, and today they say the same thing: both announce 1.5.23.
 
 ## The file inside the package
 
@@ -27,9 +27,9 @@ That address is served by GitHub Pages from the `notivane-order-alerts` reposito
 
 ## What that address serves today
 
-It still announces **1.5.15**, with a download address of `pkg_whats360_order_alerts-1.5.15.zip`. So an installed site is not offered 1.5.23 by Joomla's updater yet, even though the release exists and the package's own copy of `updates.xml` names 1.5.23.
+It announces **1.5.23**, with a download address of `pkg_whats360_order_alerts-1.5.23.zip`, element `pkg_whats360_order_alerts` and `targetplatform` `[56]\.[0-9]+`. That matches the copy inside the package: same version, same address, same platform range. An installed site on Joomla 5 or 6 is therefore offered 1.5.23 by Joomla's own updater.
 
-That is a decision, not an accident: pointing the live update address at a pre-release build would move every installed site onto a build that is still in its acceptance checks. Changing it is a separate decision, and nothing in this repository changes it.
+It did not always say this. Until the feed was corrected it announced 1.5.15, and an installed site was not offered 1.5.23 at all. The correction was made so that the address Joomla reads names the same build the package ships with.
 
 ## How to check it yourself
 
