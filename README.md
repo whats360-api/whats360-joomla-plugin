@@ -2,22 +2,24 @@
 
 Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when the shop creates an order or changes its status. It listens to the store's order events and never changes an order, a price or a status.
 
-Current version: **1.5.15**. Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
+Current version: **1.5.23**. Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
 
 ## Download
 
-- Stable link, always the newest release: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
-- This version: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.15/pkg_whats360_order_alerts-1.5.15.zip - 129,350 bytes, MD5 `1bd9f016e08aed7bbe3823d1ff875ba7`, SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d`
+- This version, from the GitHub release: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip - 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`
+- The same file, served by GitHub Pages: https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip - HTTP 200, no redirect, the same 163,436 bytes and the same SHA-256
 
-Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml
+There is no unversioned link here, on purpose. `.../releases/latest/download/pkg_whats360_order_alerts.zip` answers 404: this release is published as a pre-release, so GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. Both links above name the versioned file.
+
+Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml - the copy inside the package announces 1.5.23, but the file served at that address still announces 1.5.15, so Joomla's updater does not offer 1.5.23 yet.
 
 ## What the package installs
 
-| Extension | Type | Version in 1.5.15 | What it is |
+| Extension | Type | Version in 1.5.23 | What it is |
 |---|---|---|---|
-| `plg_system_whats360` | system plugin | 1.5.15 | The settings screen with its five tabs, the send path and the log table |
-| `plg_hikashop_whats360` | HikaShop bridge | 1.5.15 | Listens to HikaShop order events and hands them to the system plugin |
-| `com_notivane` | component | 1.1.2 | The **Message log** screen under Components |
+| `plg_system_whats360` | system plugin | 1.5.23 | The settings screen with its five tabs, the send path and the log table |
+| `plg_hikashop_whats360` | HikaShop bridge | 1.5.23 | Listens to HikaShop order events and hands them to the system plugin |
+| `com_notivane` | component | 1.1.3 | The **Message log** screen under Components |
 
 ## Stores
 
@@ -75,7 +77,15 @@ Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-refe
 
 | Version | Date | Status |
 |---|---|---|
-| 1.5.15 | December 8, 2026 | Current. Published as GitHub Release v1.5.15 |
+| 1.5.23 | December 9, 2026 | Current. Published as GitHub Release v1.5.23, a pre-release |
+| 1.5.22 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.22, a pre-release |
+| 1.5.21 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.21, a pre-release |
+| 1.5.20 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.20, a pre-release |
+| 1.5.19 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.19, a pre-release |
+| 1.5.18 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.18, a pre-release |
+| 1.5.17 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.17, a pre-release |
+| 1.5.16 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.16, not marked pre-release. No changelog entry was written for it |
+| 1.5.15 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.15 |
 | 1.5.14 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.14 |
 | 1.5.13 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.13 |
 | 1.5.12 | December 8, 2026 | Superseded. Published as GitHub Release v1.5.12 |
@@ -106,11 +116,17 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 | [RELEASE_HISTORY.md](RELEASE_HISTORY.md) | The release record |
 | [docs/release-process.md](docs/release-process.md) | The update protocol that binds future releases |
 | [docs/public-sources.md](docs/public-sources.md) | Where every fact here comes from |
+| [docs/source-structure.md](docs/source-structure.md) | The package, the component and the plugins, and how they fit together |
+| [docs/api-integration.md](docs/api-integration.md) | How the plugin talks to Whats360: both modes, the guards, what leaves the site |
+| [docs/events.md](docs/events.md) | The six order events, the templates and the webhook fields |
+| [docs/updates.md](docs/updates.md) | The update files, and what the live one serves today |
+| [docs/package-files.md](docs/package-files.md) | What is inside the package ZIP, entry by entry |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose a change, and the rules this repository keeps |
 
 ## Links
 
 - Whats360: https://whats360.live
-- Joomla Extensions Directory listing (not public yet, pending screening): https://extensions.joomla.org/extension/extension-specific/hikashop-extensions/notivane-order-alerts-for-hikashop/
+- Joomla Extensions Directory listing 18312 (not public yet: the listing is pending review, and it holds 1.5.23): https://extensions.joomla.org/extension/extension-specific/hikashop-extensions/notivane-order-alerts-for-hikashop/
 - Whats360 terms: https://affiegy.com/whats360-terms/
 - Whats360 privacy policy: https://whats360.live/privacy
 
