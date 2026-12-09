@@ -6,6 +6,45 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.5.23] - December 9, 2026
+
+The automatic retry could not send anything. The check that decides whether a row was already sent threw on every call, and the throw was read as "already sent", so every retry closed itself without an attempt. This build fixes that check, and a check it cannot read now leaves the row alone instead of closing it.
+
+### Fixed
+- A retry sends. `Retry::alreadySent()` in `src/Service/Retry.php` passed cast expressions - `(string) $row->event`, `(int) $row->order_id` and two more - to `Joomla\Database\DatabaseQuery::bind()`, whose value parameter is by reference. PHP 8 refuses an expression there, so the call threw before the query ran, the method's `catch (\Throwable)` returned `true`, and every retry was closed as "this order, this event and this number already received a message" without a single attempt. The four values go into local variables first, and the query runs.
+- A check that cannot be read is no longer read as "already sent". `alreadySent()` returns `bool|null`: `true` means a message went out, `false` means none did, `null` means the answer could not be read. On `null` the row is left exactly as it was - no status, no attempts, no next try - the reason goes to the Joomla log, and the screen says nothing was sent now.
+- Both routes go through that one check and both are fixed: the scheduled task, "Send again" on one row, and "Send every failed message again".
+
+### Unchanged
+- No SQL change, no table change, no column change, no settings change, no template change and no screen change. Rows the old code already marked as given up stay as they are; pressing "Send again" on one of them now really tries.
+- Everything else is byte-identical to 1.5.22.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.23.zip`, 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`.
+- Eight entries: the package manifest, `script.php`, `license.txt`, `updates.xml`, the package language file, then `plg_system_whats360` 1.5.23, `plg_hikashop_whats360` 1.5.23 and `com_notivane` 1.1.3.
+- The `updates.xml` inside the package announces 1.5.23 and points at https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip. The file served at the update address the manifest declares still announces 1.5.15.
+
+### Tested on this build
+- The six acceptance checks passed on this package's SHA-256: the security check 13/13, the 26 scenarios of the check list, the code review (10 findings, 9 closed, one open and recorded as a known limit), a real order placed from the storefront with its log row and a refused repeat, clean install with uninstall, reinstall and upgrade on Joomla 6.2.2 with HikaShop 6.8.3, and a message that arrived in the Whats360 inbox with the provider id in the log matching it.
+- The GitHub release asset and the GitHub Pages copy both download as 163,436 bytes with the SHA-256 above, and the ZIP holds the eight entries listed above.
+- Not verified on this build: Joomla 5, HikaShop versions other than 6.8.3, and the AI model list. The update file served at the update address still announces 1.5.15, so an installed site is not offered 1.5.23 by Joomla's updater yet.
+
+## [1.5.22] - December 9, 2026
+
+The automatic retry task never ran. This build fixes the one line that stopped it, and nothing else.
+
+### Fixed
+- The scheduled retry task runs. `onExecuteTask()` in `src/Extension/Whats360.php` takes its parameter as `EventInterface $event`. Without the type hint Joomla registers the method as a legacy listener, which unpacks the event arguments by position, so the method received the task object instead of the event, returned at its first guard and never reported a result: `com_scheduler` recorded exit code 1 (RUNNING) on every run since 1.5.18, and no retry pass ever executed. The routine name `plg_system_whats360.retry` is unchanged, so existing scheduler rows start working as they are.
+
+### Unchanged
+- Nothing else changed: the templates, the screens, the settings, the send path, the log columns and the language files are byte-identical to 1.5.21.
+
+### Package
+- File `pkg_whats360_order_alerts-1.5.22.zip`, 162,136 bytes, MD5 `89e1ec431888c77b953793aafa2fc32c`, SHA-256 `6e82f3dc5d98b7122ba0c30b78c83ffc675debfc3b3f47770d2b536d8208748e`.
+- Eight entries: the package manifest, `script.php`, `license.txt`, `updates.xml`, the package language file, then `plg_system_whats360` 1.5.22, `plg_hikashop_whats360` 1.5.22 and `com_notivane` 1.1.3.
+- No test row is recorded for this build. The six acceptance checks were run on 1.5.23, which is this build plus the retry check in the entry above.
+- The update file served at the update address the manifest declares was not updated for 1.5.22 and still announces 1.5.15.
+
 ## [1.5.21] - December 9, 2026
 
 A site that installed the package for the first time did not get the automatic retry: the scheduled task was only added on an update. This build adds it on install and closes the other findings of the review of 1.5.20.
