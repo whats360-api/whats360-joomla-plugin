@@ -4,6 +4,13 @@ Whats360 Order Alerts connects a Joomla site to your own Whats360 account and se
 
 Current version: **1.5.23**. Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
 
+## About
+
+Website: https://whats360.live
+Email: info@whats360.live
+WhatsApp: +201030741766
+Support: https://whats360.live/user/tickets
+
 ## Download
 
 - This version, from the GitHub release: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip - 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`
