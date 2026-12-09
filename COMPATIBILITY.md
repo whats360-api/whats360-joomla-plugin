@@ -3,7 +3,7 @@
 | Item | Requirement | Status |
 |---|---|---|
 | Joomla | 5 or 6 | The package manifest targets Joomla 5 and 6 (`[56]\.[0-9]+`) |
-| PHP | 8.1 or later | Declared in the package manifest (`<php_minimum>8.1</php_minimum>`) |
+| PHP | 8.1 or later | Not declared in the package manifest: the package format has no element for it, and neither the package manifest nor the two plugin manifests nor the component manifest carries one. 8.1 is the version the code is written for and the version every build was checked on |
 | Store | HikaShop, or another store once a bridge ships | Only the HikaShop bridge is in this package |
 | Admin languages | en-GB, ar-EG, ar-AA | The plugin's language files ship in all three; the component ships en-GB |
 
@@ -11,7 +11,7 @@
 
 | Store | Status |
 |---|---|
-| HikaShop | **Built.** The bridge `plg_hikashop_whats360` ships in version 1.5.15 |
+| HikaShop | **Built.** The bridge `plg_hikashop_whats360` ships in version 1.5.23 |
 | VirtueMart | **Planned.** No bridge in a released build, so nothing is tested |
 | J2Store | **Planned.** No bridge in a released build, so nothing is tested |
 | Phoca Cart | **Planned.** No bridge in a released build, so nothing is tested |
@@ -20,6 +20,16 @@
 The plugin listens to the store's order events and never changes an order, a price or a status.
 
 ## What was verified
+
+1.5.23 results, from the six acceptance checks the release was signed off on, all on the package with SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d` (163,436 bytes):
+
+- **Security, 1.5.23.** All 13 items of the security check passed.
+- **Scenarios, 1.5.23.** All 26 scenarios of the check list passed.
+- **Code review, 1.5.23.** The review of the shipped bytes recorded 10 findings: 9 closed, and one still open and recorded as a known limit.
+- **Store, 1.5.23.** A real order placed from the storefront sent a message with the order number, the currency and the total, wrote its log row, and a repeat of the same event was refused.
+- **Install, 1.5.23.** Clean install on the Joomla 6.2.2 site with HikaShop 6.8.3, uninstall with nothing left behind, reinstall, and an upgrade in place.
+- **Delivery, 1.5.23.** The message arrived in the Whats360 inbox, and the provider id in the log matches the message in the inbox.
+- **Package contents and download, 1.5.23.** The ZIP holds eight entries, the package manifest first, then `script.php`, `license.txt`, `updates.xml`, the package language file `language/en-GB.pkg_whats360_order_alerts.sys.ini` at the path the manifest declares, and three extension archives: `plg_system_whats360` 1.5.23, `plg_hikashop_whats360` 1.5.23 and `com_notivane` 1.1.3. The GitHub release asset and the GitHub Pages copy both download as 163,436 bytes with the SHA-256 above.
 
 1.5.15 results, from the test matrix for the package with SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d` (129,350 bytes):
 
@@ -50,6 +60,9 @@ The plugin listens to the store's order events and never changes an order, a pri
 
 ## What was not verified
 
+- Joomla 5 with 1.5.23. The acceptance checks were run on Joomla 6.2.2. **Needs Verification.**
+- The hosted update file. https://whats360-api.github.io/notivane-order-alerts/updates.xml still announces 1.5.15, so an installed site is not offered 1.5.23 by Joomla's updater yet. The copy of `updates.xml` inside the 1.5.23 package announces 1.5.23.
+- An unversioned download address. https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip answers 404: the newest release is a pre-release, GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. No stable alias is published for 1.5.23.
 - A live send to a real WhatsApp device. No device is linked yet. **Needs Verification.**
 - Joomla 6 with 1.5.9. The 1.5.9 install and send results are from the Joomla 5 test site. **Needs Verification.**
 - HikaShop versions other than the one used in these tests. **Needs Verification.**
