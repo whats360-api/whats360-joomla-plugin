@@ -1,6 +1,6 @@
 # Features
 
-Everything here exists in version 1.5.15 of Whats360 Order Alerts for Joomla. Nothing is described that the build does not do.
+Everything here exists in version 1.5.23 of Whats360 Order Alerts for Joomla. Nothing is described that the build does not do.
 
 ## Order events
 
@@ -13,7 +13,7 @@ Six events, each with its own switch on the Plugin tab. Order created is on by d
 - Order cancelled: when the order status moves to cancelled.
 - Order refunded: when the order status moves to refunded.
 
-The plugin listens to the store's order events and never changes an order, a price or a status. In 1.5.15 the store is HikaShop, the only bridge in the package. VirtueMart, J2Store, Phoca Cart and a bridge for any other extension are planned and are not in this build.
+The plugin listens to the store's order events and never changes an order, a price or a status. In 1.5.23 the store is HikaShop, the only bridge in the package. VirtueMart, J2Store, Phoca Cart and a bridge for any other extension are planned and are not in this build.
 
 ## Two ways to send
 
@@ -57,5 +57,5 @@ The plugin listens to the store's order events and never changes an order, a pri
 
 ## Package
 
-- One package, packagename `whats360_order_alerts`, version 1.5.15. It installs the system plugin `plg_system_whats360`, the HikaShop bridge `plg_hikashop_whats360` and the component `com_notivane` 1.1.2.
+- One package, packagename `whats360_order_alerts`, version 1.5.23. It installs the system plugin `plg_system_whats360` 1.5.23, the HikaShop bridge `plg_hikashop_whats360` 1.5.23 and the component `com_notivane` 1.1.3.
 - The package manifest carries an update server entry pointing at https://whats360-api.github.io/notivane-order-alerts/updates.xml, so Joomla can find later versions.
