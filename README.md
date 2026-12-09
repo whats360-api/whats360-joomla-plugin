@@ -1,6 +1,8 @@
-# Whats360 Order Alerts for Joomla
+# Whats360 Order Alerts
 
-Order alerts for Joomla shops running HikaShop. When the shop creates an order or moves it to another status, the plugin sends one WhatsApp message from your own Whats360 account to the numbers you choose. Every attempt, and every reason an attempt was not made, is written to a log screen inside Joomla with the HTTP code and the service's own answer. A failed message can be sent again from that log, by hand or on a schedule.
+Order alerts for Joomla shops running HikaShop.
+
+The package is installed and listed in Joomla as **Whats360 Order Alerts** (packagename `whats360_order_alerts`), the bridge plugin is **Whats360 Order Alerts - HikaShop**, and the log component is **Whats360 Order Alerts**. This repository, and the family table below, call it Whats360 Order Alerts for Joomla only to tell it apart from the VirtueMart package. When the shop creates an order or moves it to another status, the plugin sends one WhatsApp message from your own Whats360 account to the numbers you choose. Every attempt, and every reason an attempt was not made, is written to a log screen inside Joomla with the HTTP code and the service's own answer. A failed message can be sent again from that log, by hand or on a schedule.
 
 - Current version: **1.5.23**, package `pkg_whats360_order_alerts-1.5.23.zip`, 163,436 bytes, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`
 - Licence: GNU General Public License v2 or later
@@ -432,4 +434,4 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 - Whats360 terms: https://affiegy.com/whats360-terms/
 - Whats360 privacy policy: https://whats360.live/privacy
 
-The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through.
+The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through. The Joomla Extensions Directory listing 18312 is still titled "Notivane Order Alerts for HIKASHOP", the name the product carried before it became Whats360 Order Alerts; the listing is left as it was submitted, and the package's own name is the one above.
