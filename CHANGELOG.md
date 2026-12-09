@@ -22,12 +22,12 @@ The automatic retry could not send anything. The check that decides whether a ro
 ### Package
 - File `pkg_whats360_order_alerts-1.5.23.zip`, 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`.
 - Eight entries: the package manifest, `script.php`, `license.txt`, `updates.xml`, the package language file, then `plg_system_whats360` 1.5.23, `plg_hikashop_whats360` 1.5.23 and `com_notivane` 1.1.3.
-- The `updates.xml` inside the package announces 1.5.23 and points at https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip. The file served at the update address the manifest declares still announces 1.5.15.
+- The `updates.xml` inside the package announces 1.5.23 and points at https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip. The file served at the update address the manifest declares announced 1.5.15 at the time of the release; it was corrected afterwards and now serves 1.5.23, the same version and download address as the package copy.
 
 ### Tested on this build
 - The six acceptance checks passed on this package's SHA-256: the security check 13/13, the 26 scenarios of the check list, the code review (10 findings, 9 closed, one open and recorded as a known limit), a real order placed from the storefront with its log row and a refused repeat, clean install with uninstall, reinstall and upgrade on Joomla 6.2.2 with HikaShop 6.8.3, and a message that arrived in the Whats360 inbox with the provider id in the log matching it.
 - The GitHub release asset and the GitHub Pages copy both download as 163,436 bytes with the SHA-256 above, and the ZIP holds the eight entries listed above.
-- Not verified on this build: Joomla 5, HikaShop versions other than 6.8.3, and the AI model list. The update file served at the update address still announces 1.5.15, so an installed site is not offered 1.5.23 by Joomla's updater yet.
+- Not verified on this build: Joomla 5, HikaShop versions other than 6.8.3, and the AI model list. At the time of the release the update file served at the update address still announced 1.5.15, so an installed site was not offered 1.5.23; that was corrected afterwards.
 
 ## [1.5.22] - December 9, 2026
 
