@@ -8,6 +8,7 @@ Current version: **1.5.23**. Package name: `Whats360 Order Alerts`, packagename 
 
 - This version, from the GitHub release: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip - 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`
 - The same file, served by GitHub Pages: https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip - HTTP 200, no redirect, the same 163,436 bytes and the same SHA-256
+- The user guide, PDF, 24 pages: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/Whats360-Order-Alerts-1.5.23-User-Guide.pdf
 
 There is no unversioned link here, on purpose. `.../releases/latest/download/pkg_whats360_order_alerts.zip` answers 404: this release is published as a pre-release, so GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. Both links above name the versioned file.
 
