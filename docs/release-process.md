@@ -14,10 +14,11 @@ From this point on, the publishing and update records live on GitHub as well. `C
 6. **Update `README.md`** when public information changed: requirements, tab list, version table.
 7. **Update the user guides** (`USER_GUIDE.md`, `SETTINGS.md`, `docs/ui-reference.md`) when the UI or a feature changed. A tab or a setting that does not exist in the shipped build is never documented.
 8. **Update `COMPATIBILITY.md`** from the tests actually run, and mark anything untested as Needs Verification rather than assumed.
-9. **Create a new GitHub Release**, tagged `v<version>`, with the release notes taken from the changelog entry.
-10. **Attach the approved release file.** Attach the package ZIP only when that version is cleared for public release.
-11. **Review the documentation after publishing.** Open the published repository and read the changed files as a customer would.
-12. **Confirm there is no conflict** between the documentation and the actual version: version numbers, tab names, setting names, defaults, dates.
+9. **Build the package and check it against its manifests.** Run `python3 tools/build-package.py build`. It builds the package ZIP from `src/` into `build/`, then opens what it built, reads the package manifest and the manifest inside each extension archive, and stops with the path of anything undeclared or missing. A build that does not pass this check is not a release file. The command prints the file name, the size and the SHA-256 of the ZIP it accepted; those are the numbers the record carries.
+10. **Create a new GitHub Release**, tagged `v<version>`, with the release notes taken from the changelog entry.
+11. **Attach the approved release file.** Attach the package ZIP only when that version is cleared for public release.
+12. **Review the documentation after publishing.** Open the published repository and read the changed files as a customer would.
+13. **Confirm there is no conflict** between the documentation and the actual version: version numbers, tab names, setting names, defaults, dates.
 
 ## What does not trigger an update
 
@@ -27,6 +28,7 @@ Code changing is not a release. Distinguish an internal edit from a user-facing 
 
 - Never invent a version, a date, a feature or a test result.
 - Never edit an old release to look better. Add a new one.
+- Never ship a file the package manifest does not declare. The Joomla Extensions Directory checker flags one, and the installer never uses it. `tools/build-package.py` refuses it; see [package-files.md](package-files.md).
 - Never attach a file that is not cleared for public release.
 - Never publish a token, a key, a password, customer data or an internal link.
 - Never force-push or rewrite this repository's history; the record is append-only.
