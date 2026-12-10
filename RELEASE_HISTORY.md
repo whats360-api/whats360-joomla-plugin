@@ -127,7 +127,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.15.zip`, 129,350 bytes, MD5 `1bd9f016e08aed7bbe3823d1ff875ba7`, SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.15
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.15/pkg_whats360_order_alerts-1.5.15.zip
 - Contents: `plg_system_whats360` 1.5.15, `plg_hikashop_whats360` 1.5.15, `com_notivane` 1.1.2, plus the package's own en-GB language file.
 - Changes: the HTTP answer from the service and from Gemini is read with `getStatusCode()` and `getBody()` in the AI, API and sender services, instead of the `code` and `body` properties the Joomla 5 and 6 response object does not carry. The package language file now sits at `language/en-GB.pkg_whats360_order_alerts.sys.ini`, the path the manifest declares; in 1.5.14 it was nested one folder deeper.
 - Against 1.5.14 the only differences are those four response reads, the language file's path and the version strings.
@@ -141,7 +141,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Package element: `pkg_whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.14.zip`, 129,344 bytes, MD5 `11004317fab78de00119c86739a4151d`, SHA-256 `9301d91584c6f9fd8c2f14d697c1e0b3f730e538e7a5c1fc44a87585b884b6ac`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.14
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.14/pkg_whats360_order_alerts-1.5.14.zip
 - Contents: `plg_system_whats360` 1.5.14, `plg_hikashop_whats360` 1.5.14, `com_notivane` 1.1.2, plus the package's own en-GB language file.
 - Changes: the Joomla Extensions Directory checker's findings on the 1.5.12 package are fixed. The stray `updates.xml` that shipped inside the system plugin is gone - the manifest never declared it, so it never installed, and it announced a 1.2.6 address nothing pointed at. The package manifest no longer carries the `<php_minimum>` element the package format does not define. Every PHP file in the package, all 32, opens with the full GPL notice and an SPDX identifier. The package ships its own en-GB language file, declared in the manifest. The deprecated `Factory::getConfig()`, `Factory::getLanguage()` and `Joomla\CMS\Http\HttpFactory::getHttp()` calls are replaced with their Joomla 6 forms, with `follow_location` still set to 0 on every outgoing request. The `trim()` character list in the AI service is written without hexadecimal or octal escapes, trimming the same characters.
 - Carried over from 1.5.13: the customer name is read from the HikaShop order's billing address, every secret is removed from the log's answer, and each saved secret can be cleared from the settings screen.
@@ -155,7 +155,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Package element: `pkg_whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.13.zip`, 119,239 bytes, MD5 `86a8fceb61e8c340d54c2db6b2ebe8de`, SHA-256 `f86695bd4330a7e06aa21211dbba9ca54c831b9fc6551dee622d1aaeb4623eed`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.13
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.13/pkg_whats360_order_alerts-1.5.13.zip
 - Contents: `plg_system_whats360` 1.5.13, `plg_hikashop_whats360` 1.5.13, `com_notivane` 1.1.2.
 - Changes: the customer name now reaches the message on HikaShop. The bridge read it from four places that are all empty when the order events fire, so the message went out as "Hi, thank you for your order ..." with no name. It now comes from the order's billing address - `$order->cart->billing_address` on a fresh order, and the address row the order points at when a status change carries little more than the order id - with the four earlier candidates kept as fallbacks and no name at all still reading correctly.
 - Changes: the answer a send writes to the log has every secret the plugin holds removed from it - the API token, the HookURL secret and the Gemini key, each as sent and URL-encoded - in both modes, where before only the token was removed. Each saved secret also has a tick box beside it on the settings screen that saves an empty value, so a stored secret can be cleared without touching the database; an empty box still keeps the saved value.
@@ -169,7 +169,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Package element: `pkg_whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.12.zip`, 117,144 bytes, MD5 `cd70533fae443807fc379b75d4fe3a2e`, SHA-256 `a950f9db3b96be8e31419ca14b784fd5d2069661d745ede1aaf8d3ef8ec14db1`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.12
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.12/pkg_whats360_order_alerts-1.5.12.zip
 - Contents: `plg_system_whats360` 1.5.12, `plg_hikashop_whats360` 1.5.12, `com_notivane` 1.1.2.
 - Changes: `alreadyLogged()` counts a previous attempt as delivered when it was a confirmed send, and also when the service answered with a 2xx that carried no status the plugin could read, so a repeat of the same order, event and recipient is refused. A definite refusal - no answer, a timeout, a 4xx or a 5xx - still leaves the next attempt free.
 - Against 1.5.11 the only differences are that method and the version strings.
@@ -182,7 +182,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Package element: `pkg_whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.11.zip`, 116,888 bytes, MD5 `eb6e5a55fca4f2dbcc9f9e39b574be1c`, SHA-256 `59f503f0355e54c7d0ead61f7f2fccc2849697e13fecaec1144e6cb37dfcf139`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.11
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.11/pkg_whats360_order_alerts-1.5.11.zip
 - Contents: `plg_system_whats360` 1.5.11, `plg_hikashop_whats360` 1.5.11, `com_notivane` 1.1.2.
 - Changes: the package installer script class is `Pkg_Whats360_order_alertsInstallerScript` and the system plugin's is `PlgSystemWhats360InstallerScript`, each matching its element, so both scripts run and the log table is created on a fresh install; the package manifest is the first entry in the archive, so Joomla detects it; `admin/src/Model/ReportsModel.php` and the empty folders `admin/src/View/Reports` and `admin/tmpl/reports` are out of the component bundle again.
 - Against 1.5.9 the only differences are the two class names, the version strings and those two empty folders.
@@ -202,7 +202,7 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 - Package element: `pkg_whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.9.zip`, 118,514 bytes, MD5 `892eecff293e9c6f3c582d72c453de68`, SHA-256 `ff12a0ceb0732cd889fdd64a7cabc3d107b7c24f30df66fcb919e62bcc38416e`.
 - Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.9
-- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip
+- Stable download: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.9/pkg_whats360_order_alerts-1.5.9.zip
 - Contents: `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9, `com_notivane` 1.1.2.
 - The update file at https://whats360-api.github.io/notivane-order-alerts/updates.xml served 1.5.9 until 1.5.10 replaced it; it now serves 1.5.11.
 
