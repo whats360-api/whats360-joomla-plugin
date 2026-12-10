@@ -6,7 +6,8 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 
 | Version | Release date | Update type | Status | Release files |
 |---|---|---|---|---|
-| 1.5.23 | December 9, 2026 | Patch: the retry's "already sent" check no longer throws, and a check it cannot read leaves the row untouched instead of closing it | Published as GitHub Release v1.5.23, pre-release | GitHub Release v1.5.23 |
+| 1.5.23 (rebuild) | December 10, 2026 | The package rebuilt without `src/updates.xml`, a file the manifest never declared, and republished in place; nothing else changed | Current: GitHub Release v1.5.23 and GitHub Pages both serve this build | GitHub Release v1.5.23 |
+| 1.5.23 | December 9, 2026 | Patch: the retry's "already sent" check no longer throws, and a check it cannot read leaves the row untouched instead of closing it | Published as GitHub Release v1.5.23 | GitHub Release v1.5.23 |
 | 1.5.22 | December 9, 2026 | Patch: the scheduled retry task runs - one parameter type in `onExecuteTask()` | Published as GitHub Release v1.5.22, pre-release | GitHub Release v1.5.22 |
 | 1.5.21 | December 9, 2026 | Patch: the automatic retry task is created on a fresh install as well as on an update, the send path refuses a saved address that is not a public host, a retry keeps the customer name, a duplicate check that cannot read the log is logged, and "retry all" reports every row | Published as GitHub Release v1.5.21, pre-release | GitHub Release v1.5.21 |
 | 1.5.20 | December 9, 2026 | Patch: the HikaShop bridge reads the order number, the total and the currency from `#__hikashop_order` for all six events, the internal order id is no longer used as an order number, and a total that cannot be read stays out of the message instead of becoming 0.00 | Published as GitHub Release v1.5.20, pre-release | GitHub Release v1.5.20 |
@@ -25,19 +26,27 @@ From this point on, this file together with [CHANGELOG.md](CHANGELOG.md) and the
 | 1.2.4 | December 7, 2026 | Patch: component manifest element, component 1.0.3 | Uploaded to the Joomla Extensions Directory, pending screening | GitHub Release v1.2.4 |
 | 1.2.3 | Date not recorded | Patch | Replaced by 1.2.4 | Not archived |
 
+## 1.5.23 rebuild - December 10, 2026
+
+- Version number: 1.5.23, unchanged. The build was rebuilt and republished in place; no new version was cut.
+- Package file: `pkg_whats360_order_alerts-1.5.23.zip`, 162,824 bytes, MD5 `cd40442b84e6059c527ed35f44b17933`, SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e795959962d925ba6439106c2f8c63`.
+- Why: the December 9 build carried `src/updates.xml`, a file the package manifest never declared, and an undeclared file is one of the things the Joomla Extensions Directory checker flags. The rebuild drops it; nothing else changed.
+- Served by: GitHub Release v1.5.23 (https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip) and GitHub Pages (https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip), both 162,824 bytes with the SHA-256 above. The unversioned Pages file `pkg_whats360_order_alerts.zip` serves the same bytes.
+- The December 9 entry below keeps the numbers of the file that was published on that day.
+
 ## 1.5.23 - December 9, 2026
 
 - Version number: 1.5.23.
 - Update type: patch. No SQL change, no table change, no column change, no settings change, no template change and no screen change. The change is in the retry check of `plg_system_whats360`.
 - Package name: `Whats360 Order Alerts`, packagename `whats360_order_alerts`.
 - Package file: `pkg_whats360_order_alerts-1.5.23.zip`, 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`.
-- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.23, published as a pre-release.
+- Release: https://github.com/whats360-api/whats360-joomla-plugin/releases/tag/v1.5.23.
 - Contents: `plg_system_whats360` 1.5.23, `plg_hikashop_whats360` 1.5.23, `com_notivane` 1.1.3 (byte-identical to the one in 1.5.22), plus the package's own en-GB language file.
 - Changes: `Retry::alreadySent()` in `src/Service/Retry.php` passed cast expressions to `Joomla\Database\DatabaseQuery::bind()`, whose value parameter is by reference; PHP 8 refuses an expression there, the call threw, the `catch (\Throwable)` returned `true`, and every retry was closed as already sent without an attempt. The four values go into local variables first. The method returns `bool|null` now: `null`, a check that could not be read, leaves the row untouched - no status, no attempts, no next try - and writes the reason to the Joomla log instead of closing the row. The scheduled task, "Send again" and "Send every failed message again" all go through that one check.
 - Why it exists: the automatic retry had never sent a message. The scheduled task did not run before 1.5.22, and with the task running the check that decides whether a row was already sent threw on every call and was read as "already sent".
 - Tested: the six acceptance checks passed on this package's SHA-256 - the security check 13/13, the 26 check-list scenarios, the code review (10 findings, 9 closed, one open and recorded as a known limit), a real order placed from the storefront with its log row and a refused repeat, clean install with uninstall, reinstall and upgrade on Joomla 6.2.2 with HikaShop 6.8.3, and a message that arrived in the Whats360 inbox with the provider id in the log matching it. The GitHub release asset and the GitHub Pages copy both download as 163,436 bytes with the SHA-256 above, and the ZIP holds eight entries with the package manifest first. Not verified on this build: Joomla 5, HikaShop versions other than 6.8.3, and the AI model list.
 - The update file the package ships announces 1.5.23 and points at https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip. The file served at https://whats360-api.github.io/notivane-order-alerts/updates.xml announced 1.5.15 at the time of the release; it was corrected afterwards and now serves 1.5.23, the same version and download address as the package copy.
-- The unversioned address https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip answers 404: the release is a pre-release, GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. No stable alias is published for this release, and every download link in these files names the versioned file.
+- The unversioned address https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip answers 404: `/releases/latest` resolves to v1.5.23, but that release carries the package only under its versioned name, so the address asks for a file name the release does not have. The versioned address above is the one that works.
 
 ## 1.5.22 - December 9, 2026
 
