@@ -2,7 +2,7 @@
 
 | Item | Requirement | Status |
 |---|---|---|
-| Joomla | 5 or 6 | The package manifest targets Joomla 5 and 6 (`[56]\.[0-9]+`) |
+| Joomla | 5 or 6 | The update feed the package declares carries `targetplatform` `[56]\.[0-9]+`, and 1.5.23 sent a real storefront order on both: Joomla 5.4.7 with HikaShop 6.8.3, and Joomla 6.2.2 with HikaShop 6.8.4 |
 | PHP | 8.1 or later | Not declared in the package manifest: the package format has no element for it, and neither the package manifest nor the two plugin manifests nor the component manifest carries one. 8.1 is the version the code is written for and the version every build was checked on |
 | Store | HikaShop, or another store once a bridge ships | Only the HikaShop bridge is in this package |
 | Admin languages | en-GB, ar-EG, ar-AA | The plugin's language files ship in all three; the component ships en-GB |
@@ -31,6 +31,12 @@ The plugin listens to the store's order events and never changes an order, a pri
 - **Delivery, 1.5.23.** The message arrived in the Whats360 inbox, and the provider id in the log matches the message in the inbox.
 - **Package contents and download, 1.5.23.** The ZIP holds seven entries, the package manifest first, then `script.php`, `license.txt`, the package language file `language/en-GB.pkg_whats360_order_alerts.sys.ini` at the path the manifest declares, and three extension archives: `plg_system_whats360` 1.5.23, `plg_hikashop_whats360` 1.5.23 and `com_notivane` 1.1.3. The GitHub release asset and the GitHub Pages copy both download as 162,824 bytes with SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e795959962d925ba6439106c2f8c63`, the file served now; the 163,436 bytes above is the build the checks were run on.
 - **Update file, 1.5.23.** The update server the package declares, https://whats360-api.github.io/notivane-order-alerts/updates.xml, serves 1.5.23 under element `pkg_whats360_order_alerts`, with a download address that resolves to the 162,824-byte package served now, and `targetplatform` `[56]\.[0-9]+`.
+
+Current build, the 1.5.23 rebuild, SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e795959962d925ba6439106c2f8c63` (162,824 bytes), the file both download addresses serve now:
+
+- **Joomla 5, 1.5.23.** Joomla 5.4.7 with HikaShop Starter 6.8.3. A real order placed from the storefront, B1 at 30.00 EUR with collect on delivery, wrote its log row: event `order_created`, status sent, HTTP 200, provider message id `3EB01BB3C3354D9C39947F`, `success:true`, and the message arrived in the Whats360 inbox at 2026-12-10 20:24:45 UTC.
+- **Joomla 6, 1.5.23.** Joomla 6.2.2 with HikaShop 6.8.4. Order 51 (C5F1) went out with HTTP 200 and provider message id `3EB01E1C7C3A997332A65B`.
+- **Real WhatsApp delivery, 1.5.23.** Both sends above arrived as real messages on a real WhatsApp device: the Joomla 5 order at 2026-12-10 20:24:45 UTC with provider message id `3EB01BB3C3354D9C39947F`, and the Joomla 6 order 51 (C5F1) with provider message id `3EB01E1C7C3A997332A65B`.
 
 1.5.15 results, from the test matrix for the package with SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d` (129,350 bytes):
 
@@ -61,9 +67,7 @@ The plugin listens to the store's order events and never changes an order, a pri
 
 ## What was not verified
 
-- Joomla 5 with 1.5.23. The acceptance checks were run on Joomla 6.2.2. **Needs Verification.**
 - An unversioned download address. https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip answers 404: the newest release is a pre-release, GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. No stable alias is published for 1.5.23.
-- A live send to a real WhatsApp device. No device is linked yet. **Needs Verification.**
 - Joomla 6 with 1.5.9. The 1.5.9 install and send results are from the Joomla 5 test site. **Needs Verification.**
 - HikaShop versions other than the one used in these tests. **Needs Verification.**
 - VirtueMart, J2Store and Phoca Cart. No bridge is built. **Needs Verification.**
