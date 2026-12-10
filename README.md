@@ -134,7 +134,7 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 ## Links
 
 - Whats360: https://whats360.live
-- Joomla Extensions Directory listing 18312 (not public yet: the listing is pending review, and it holds 1.5.23): https://extensions.joomla.org/extension/extension-specific/hikashop-extensions/notivane-order-alerts-for-hikashop/
+- Joomla Extensions Directory listing 18312: not public yet. The listing is pending review and holds 1.5.23, so there is no JED page to link to; the JED directory's own index does not carry this extension yet.
 - Whats360 terms: https://affiegy.com/whats360-terms/
 - Whats360 privacy policy: https://whats360.live/privacy
 
