@@ -80,7 +80,7 @@ Screenshots of the shipped plugin on a Joomla 6.2.2 site with HikaShop 6.8.3, ta
 
 ## Requirements
 
-- Joomla 5 or 6. The package manifest targets Joomla 5 and 6.
+- Joomla 5 or 6. The update feed the package declares carries `targetplatform` `[56]\.[0-9]+`, and 1.5.23 sent a real order on Joomla 5.4.7 and on Joomla 6.2.2.
 - PHP 8.1 or later. The package manifest does not declare it: the package format has no element for it, and the Joomla Extensions Directory checker reports one as unknown.
 - A store with orders to send. HikaShop is the bridge in this package.
 - A Whats360 account, a device on it, and either its API token or an Incoming webhook address.
