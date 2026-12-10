@@ -13,11 +13,11 @@ Support: https://whats360.live/user/tickets
 
 ## Download
 
-- This version, from the GitHub release: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip - 163,436 bytes, MD5 `afe22ccb5c4eec7d818935fa3d173f3e`, SHA-256 `d87e5255eea55d7d1b39623a81e6f1dca93e51ec0419fd16b847c3c743ee4b5d`
-- The same file, served by GitHub Pages: https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip - HTTP 200, no redirect, the same 163,436 bytes and the same SHA-256
+- This version, from the GitHub release: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip - 162,824 bytes, MD5 `cd40442b84e6059c527ed35f44b17933`, SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e795959962d925ba6439106c2f8c63`
+- The same file, served by GitHub Pages: https://whats360-api.github.io/notivane-order-alerts/pkg_whats360_order_alerts-1.5.23.zip - HTTP 200, no redirect, the same 162,824 bytes and the same SHA-256
 - The user guide, PDF, 25 pages: [docs/Whats360-Order-Alerts-1.5.23-User-Guide.pdf](docs/Whats360-Order-Alerts-1.5.23-User-Guide.pdf) - the same file is attached to the v1.5.23 release: https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/Whats360-Order-Alerts-1.5.23-User-Guide.pdf
 
-There is no unversioned link here, on purpose. `.../releases/latest/download/pkg_whats360_order_alerts.zip` answers 404: this release is published as a pre-release, so GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. Both links above name the versioned file.
+There is no unversioned link here, on purpose. `.../releases/latest` resolves to v1.5.23, but the release carries the package only under its versioned name, so `.../releases/latest/download/pkg_whats360_order_alerts.zip` answers 404: the address asks for a file name the release does not carry. Both links above name the versioned file.
 
 Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml - it announces 1.5.23 with the download address of the 1.5.23 package, so Joomla's updater offers 1.5.23 to an installed site. That address is the only update file: the package no longer ships a copy of its own, because the manifest never declared that copy and a file the manifest does not declare is one of the things the JED checker flags.
 
@@ -85,7 +85,7 @@ Every tab, field and option is documented in [docs/ui-reference.md](docs/ui-refe
 
 | Version | Date | Status |
 |---|---|---|
-| 1.5.23 | December 9, 2026 | Current. Published as GitHub Release v1.5.23, a pre-release |
+| 1.5.23 | December 9, 2026 | Current. Published as GitHub Release v1.5.23 |
 | 1.5.22 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.22, a pre-release |
 | 1.5.21 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.21, a pre-release |
 | 1.5.20 | December 9, 2026 | Superseded. Published as GitHub Release v1.5.20, a pre-release |
