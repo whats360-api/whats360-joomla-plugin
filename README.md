@@ -19,7 +19,7 @@ Support: https://whats360.live/user/tickets
 
 There is no unversioned link here, on purpose. `.../releases/latest/download/pkg_whats360_order_alerts.zip` answers 404: this release is published as a pre-release, so GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. Both links above name the versioned file.
 
-Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml - it announces 1.5.23, the same version and the same download address as the copy inside the package, so Joomla's updater offers 1.5.23 to an installed site.
+Update server the package itself declares: https://whats360-api.github.io/notivane-order-alerts/updates.xml - it announces 1.5.23 with the download address of the 1.5.23 package, so Joomla's updater offers 1.5.23 to an installed site. That address is the only update file: the package no longer ships a copy of its own, because the manifest never declared that copy and a file the manifest does not declare is one of the things the JED checker flags.
 
 ## What the package installs
 
