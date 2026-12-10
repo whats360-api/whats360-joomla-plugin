@@ -20,7 +20,7 @@ These come from [docs/release-process.md](docs/release-process.md) and they are 
 
 ## Working on the source
 
-- The package source is in `src/`. The package manifest, the package script, `updates.xml` and the three extension trees are exactly what ships.
+- The package source is in `src/`. The package manifest, the package script and the three extension trees are exactly what ships. A file in `src/` that the manifest does not declare is a defect, not a harmless extra: `tools/build-package.py` fails on one.
 - Change a tree, then rebuild that archive; the manifest declares each archive by file name, so the name must match the version.
 - Every PHP file opens with the full GPL notice and `SPDX-License-Identifier: GPL-2.0-or-later`. Keep it.
 - Language strings go into en-GB, ar-EG and ar-AA together. A key the code asks for and a language file does not carry is a defect.
@@ -30,7 +30,7 @@ These come from [docs/release-process.md](docs/release-process.md) and they are 
 ## Commits and versions
 
 - Version numbers follow Semantic Versioning: MAJOR breaks settings or data, MINOR adds features, PATCH fixes.
-- A version number appears in the package manifest, both plugin manifests, `updates.xml`, the changelog entry, the release-history row and the tag `v<version>`. They carry the same number.
+- A version number appears in the package manifest, both plugin manifests, the changelog entry, the release-history row, the update file the project publishes and the tag `v<version>`. They carry the same number.
 - Every official version gets a tag and a GitHub Release. A release file is attached only when that version is cleared for public release.
 
 ## Licence
