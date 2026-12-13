@@ -34,9 +34,9 @@ The plugin listens to the store's order events and never changes an order, a pri
 
 Current build, the 1.5.23 rebuild, SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e795959962d925ba6439106c2f8c63` (162,824 bytes), the file both download addresses serve now:
 
-- **Joomla 5, 1.5.23.** Joomla 5.4.7 with HikaShop Starter 6.8.3. A real order placed from the storefront, B1 at 30.00 EUR with collect on delivery, wrote its log row: event `order_created`, status sent, HTTP 200, provider message id `3EB01BB3C3354D9C39947F`, `success:true`, and the message arrived in the Whats360 inbox at 2026-12-10 20:24:45 UTC.
-- **Joomla 6, 1.5.23.** Joomla 6.2.2 with HikaShop 6.8.4. Order 51 (C5F1) went out with HTTP 200 and provider message id `3EB01E1C7C3A997332A65B`.
-- **Real WhatsApp delivery, 1.5.23.** Both sends above arrived as real messages on a real WhatsApp device: the Joomla 5 order at 2026-12-10 20:24:45 UTC with provider message id `3EB01BB3C3354D9C39947F`, and the Joomla 6 order 51 (C5F1) with provider message id `3EB01E1C7C3A997332A65B`.
+- **Joomla 5, 1.5.23.** Joomla 5.4.7 with HikaShop Starter 6.8.3. A real order placed from the storefront, B1 at 30.00 EUR with collect on delivery, wrote its log row: event `order_created`, status sent, HTTP 200, provider message id `<MESSAGE_ID>`, `success:true`, and the message arrived in the Whats360 inbox at 2026-12-10 20:24:45 UTC.
+- **Joomla 6, 1.5.23.** Joomla 6.2.2 with HikaShop 6.8.4. Order 51 (C5F1) went out with HTTP 200 and provider message id `<MESSAGE_ID>`.
+- **Real WhatsApp delivery, 1.5.23.** Both sends above arrived as real messages on a real WhatsApp device: the Joomla 5 order at 2026-12-10 20:24:45 UTC with provider message id `<MESSAGE_ID>`, and the Joomla 6 order 51 (C5F1) with provider message id `<MESSAGE_ID>`.
 
 1.5.15 results, from the test matrix for the package with SHA-256 `9139def2c44361b985a6b1cf4049e63c1e15e810c6dd2ff746099c3a0ce2687d` (129,350 bytes):
 
@@ -56,12 +56,12 @@ Current build, the 1.5.23 rebuild, SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e7
 - **Package contents, 1.5.9.** The ZIP holds `plg_system_whats360` 1.5.9, `plg_hikashop_whats360` 1.5.9 and `com_notivane` 1.1.2, and its manifest declares element `pkg_whats360_order_alerts`, version 1.5.9 and PHP 8.1.
 - **Update file, 1.5.9.** The update server the package declares serves 1.5.9 with element `pkg_whats360_order_alerts`, and the download URL resolves to the same bytes as the package.
 - **Clean install, 1.5.9, Joomla 5 test site.** The installer showed "Installation of the package was successful", and the installed plugin manifest reads back 1.5.9.
-- **Real send, 1.5.9.** HikaShop order 29, status change created to confirmed: log row 21, sent, HTTP 200, WhatsApp message id `3EB0E740D2E32A0B6B8EDF`.
+- **Real send, 1.5.9.** HikaShop order 29, status change created to confirmed: log row 21, sent, HTTP 200, WhatsApp message id `<MESSAGE_ID>`.
 - **Duplicate lock, 1.5.9.** Two identical events fired in parallel on order 41: row 22 sent, row 23 skipped as a duplicate.
-- **Multi-language, 1.5.9.** Order 31 with an ar-AA template: row 25, template column `order_created/ar-AA`, message id `3EB003172935392F1BC139`.
+- **Multi-language, 1.5.9.** Order 31 with an ar-AA template: row 25, template column `order_created/ar-AA`, message id `<MESSAGE_ID>`.
 - **Unknown event, 1.5.9.** `my_store_order_paid` from an external caller with every switch off produced no row and no message.
 - **Open redirect, 1.5.9.** A HookURL that answers 301 is refused, not followed: "Whats360 refused the request (HTTP 301)".
-- **Settings test button, 1.5.9.** With the token box empty, one message went out, id `3EB07879EFFF1446199A99`.
+- **Settings test button, 1.5.9.** With the token box empty, one message went out, id `<MESSAGE_ID>`.
 - **Lifecycle transitions, 1.5.7.** Confirmed, shipped, delivered, cancelled and refunded were each proven through a real HikaShop status change on 1.5.7. The matrix records no change to the code they cover between that build and 1.5.9.
 - **Earlier builds.** 1.2.4 was installed clean on Joomla 6.2.2 and sent a real HikaShop order event with the service answering HTTP 200; 1.2.7 was built and installed on the same site. Those results belong to those builds.
 
