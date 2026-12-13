@@ -295,7 +295,7 @@ Direct API يرسل مباشرة إلى واجهة خدمة Whats360 بتوكن�
 - فيديو شرح: https://youtu.be/-T4ANjGTJ34
 - قائمة الفيديوهات: https://www.youtube.com/playlist?list=PLYCgFoF0S_CxXOUIHBJqlv88rwu_PrhuC
 - تذكرة دعم: https://whats360.live/user/tickets
-- واتساب الدعم: 201030741766 (https://wa.me/201030741766)
+- واتساب الدعم: 201234567890 (https://wa.me/201234567890)
 - البريد: info@whats360.live
 - صفحة المنتج: https://affiegy.com/whats360-plugins/joomla-hikashop/
 
