@@ -71,7 +71,7 @@ Requirements: Joomla 5 or 6, HikaShop, PHP 8.1 or later, and a Whats360 account 
 | PHP | 8.1 or later |
 | Store | HikaShop (tested on 6.8.3 and 6.8.4) |
 | Licence | GNU GPL v2 or later |
-| JED listing | 18312, listed today as "Notivane Order Alerts for HIKASHOP" |
+| JED listing | 18312, published on JED as "Notivane Order Alerts for HIKASHOP", version 1.5.23, last updated 11 December 2026 |
 | Support | https://whats360.live/user/tickets |
 
 ---
@@ -138,5 +138,5 @@ Hi {customer_name}, thank you for your order {order_number} at {site_name}. Tota
 | PHP | 8.1 أو أحدث |
 | المتجر | هيكاشوب (تم الاختبار على 6.8.3 و6.8.4) |
 | الرخصة | GNU GPL الإصدار 2 أو أحدث |
-| صفحة JED | 18312، وهي معروضة اليوم باسم "Notivane Order Alerts for HIKASHOP" |
+| صفحة JED | 18312، وهي منشورة على JED باسم "Notivane Order Alerts for HIKASHOP"، الإصدار 1.5.23، آخر تحديث 11 ديسمبر 2026 |
 | الدعم | https://whats360.live/user/tickets |
