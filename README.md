@@ -12,7 +12,7 @@ Current version: **1.5.23**. Package name: `Whats360 Order Alerts`, packagename 
 - Joomla Extensions Directory: https://extensions.joomla.org/extension/extension-specific/hikashop-extensions/notivane-order-alerts-for-hikashop/ - listing 18312, as Notivane Order Alerts for HIKASHOP
 - Website: https://whats360.live
 - Email: info@whats360.live
-- WhatsApp: +201030741766
+- WhatsApp: +201234567890
 - Support: https://whats360.live/user/tickets
 
 The plugin is older than the Whats360 name. Its earlier name was **Notivane Order Alerts**, and the packages published up to 1.2.7 still carry that name in their file names (`pkg_notivane-<version>.zip`). Those file names are the real names of those packages and are kept as published; from 1.5.9 on the package file is `pkg_whats360_order_alerts-<version>.zip`.
@@ -177,6 +177,6 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 - Walkthrough video: https://youtu.be/-T4ANjGTJ34
 - Video playlist: https://www.youtube.com/playlist?list=PLYCgFoF0S_CxXOUIHBJqlv88rwu_PrhuC
 - Open a ticket: https://whats360.live/user/tickets
-- WhatsApp support: 201030741766 ([chat on WhatsApp with a message pre-filled](https://wa.me/201030741766?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%A8%D9%84%D8%AC%D9%86%20Whats360%20Order%20Alerts%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%88%D9%85%D9%84%D8%A7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9))
+- WhatsApp support: 201234567890 ([chat on WhatsApp with a message pre-filled](https://wa.me/201234567890?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%A8%D9%84%D8%AC%D9%86%20Whats360%20Order%20Alerts%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%88%D9%85%D9%84%D8%A7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9))
 
 The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through. Earlier builds carried the previous name, Notivane Order Alerts for HIKASHOP, and the published package files up to 1.2.7 still use it (`pkg_notivane-<version>.zip`). Those file names are the real names of those packages and are kept as they are.
