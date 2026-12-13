@@ -142,6 +142,8 @@ Full history: [CHANGELOG.md](CHANGELOG.md) and [RELEASE_HISTORY.md](RELEASE_HIST
 | File | What it covers |
 |---|---|
 | [docs/ui-reference.md](docs/ui-reference.md) | Every tab, field, option, required input and expected result |
+| [docs/ar/GUIDE.md](docs/ar/GUIDE.md) | الدليل العربي الكامل: المتطلبات، التثبيت، كل إعداد، ربط واتساب، الاختبار، الأسئلة الشائعة، حل المشاكل |
+| [docs/LISTING.md](docs/LISTING.md) | JED listing text, English and العربية: short description, long description, feature bullets, directory fields |
 | [FEATURES.md](FEATURES.md) | What the plugin does, by area |
 | [INSTALLATION.md](INSTALLATION.md) | Install, update and first-run setup |
 | [USER_GUIDE.md](USER_GUIDE.md) | Step-by-step tasks |
