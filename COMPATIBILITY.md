@@ -67,7 +67,7 @@ Current build, the 1.5.23 rebuild, SHA-256 `b12b97bf8e2e7aaf6fa13d3b2de393a996e7
 
 ## What was not verified
 
-- An unversioned download address. https://github.com/whats360-api/whats360-joomla-plugin/releases/latest/download/pkg_whats360_order_alerts.zip answers 404: the newest release is a pre-release, GitHub's "latest" still points at v1.5.16, and from v1.5.16 on the files are published under their versioned names only. No stable alias is published for 1.5.23.
+- **An unversioned download alias.** None is published. The 1.5.23 package downloads from https://github.com/whats360-api/whats360-joomla-plugin/releases/download/v1.5.23/pkg_whats360_order_alerts-1.5.23.zip, which answers 200; `releases/latest/download/pkg_whats360_order_alerts.zip` answers 404 because the files ship under versioned names only.
 - Joomla 6 with 1.5.9. The 1.5.9 install and send results are from the Joomla 5 test site. **Needs Verification.**
 - HikaShop versions other than the one used in these tests. **Needs Verification.**
 - VirtueMart, J2Store and Phoca Cart. No bridge is built. **Needs Verification.**
